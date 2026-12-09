@@ -495,6 +495,70 @@ footer.disclaimer strong{color:var(--ink-2);}
   .mode-switch{justify-content:flex-start;}
 }
 
+/* ===== v3.5.0 版面簡化：結果放在卡片標頭、一次只開一筆、說明需要時才看、統計先講一句話 ===== */
+/* 卡片標頭第2行：類別與種類、管制量、存量、倍數（收合時也看得到） */
+.card-sum{flex:1 1 100%;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-top:-6px;padding:0 4px 1px 30px;font-size:14px;line-height:1.55;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer;}
+.card-sum .sum-what{min-width:0;font-weight:700;}
+.card-sum .sum-q{color:var(--ink-2);white-space:nowrap;}
+.card-sum .sum-r{margin-left:auto;font-weight:700;white-space:nowrap;}
+.card-sum .sum-hint{font-size:13px;color:var(--muted);}
+.k-provisional .card-sum .sum-r{color:var(--prov);}
+.k-review .card-sum .sum-r{color:var(--rev);}
+.k-excluded .card-sum .sum-r,.k-outofscope .card-sum .sum-r{color:var(--muted);font-weight:500;}
+/* 卡片標頭第3行：還缺哪些資料（只有待補時出現） */
+.card-need{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:4px 10px;margin:0 0 3px 30px;padding:3px 6px 3px 10px;border:1px solid var(--blue-100);border-radius:8px;background:var(--blue-50);color:var(--blue-ink);font-size:13.5px;}
+.card-need:empty{display:none;}
+.card-need > .icon{color:var(--blue);}
+.card-need .need-what{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card-need .btn-link{flex:none;}
+/* 收合時：已完成的淡一點，待補的醒目 */
+.chem-card.is-collapsed:not(.has-need) .card-sum{color:var(--ink-2);}
+.chem-card.is-collapsed:not(.has-need) .card-sum .sum-what{font-weight:500;}
+/* 卡片下方：一句結論與要做的事（第1層）；判定說明與依據（第2層） */
+.card-status:empty{display:none;}
+.card-status p{margin:0;}
+.cs-review p + p{margin-top:2px;}
+.cs-reason{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+details.cs-more > summary .cs-more-note{margin-left:8px;font-size:12.5px;font-weight:500;color:var(--muted);}
+.cs-more > .cs-facts{margin-top:10px;}
+.r-details.r-basis{font-size:12px;color:var(--muted);}
+.r-details.r-basis dt{color:var(--ink-2);}
+.cs-more > .cs-id{margin-top:8px;}
+/* 欄位說明：一句提示＋「怎麼填？」 */
+.f-tip .help-link{margin-left:6px;padding:2px 2px;border:0;background:none;color:var(--blue);font-size:12.5px;font-weight:700;line-height:1.5;cursor:pointer;text-decoration:underline;text-underline-offset:2px;border-radius:4px;white-space:nowrap;}
+.f-tip .help-link:first-child{margin-left:0;}
+.f-help{padding:7px 10px;border-radius:8px;background:var(--soft);font-size:12.5px;line-height:1.6;color:var(--ink-2);}
+/* 「SDS 沒寫」文字連結（原「未提供」按鈕） */
+.none-link{flex:none;align-self:center;padding:4px 4px;border:0;background:none;color:var(--blue);font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;border-radius:4px;}
+.none-link:hover{color:var(--blue-dark);}
+/* 開始前準備 */
+.prep{flex:1 1 100%;font-size:14px;line-height:1.65;color:var(--ink-2);}
+.prep-title{font-size:14.5px;font-weight:700;color:var(--ink);}
+.prep ol{margin:2px 0 0;padding-left:22px;}
+.guide ol strong{color:var(--ink);}
+/* 頁尾：3點＋看全文 */
+footer.disclaimer .dc-list{margin:2px 0 0;padding-left:20px;}
+footer.disclaimer .dc-full > summary{width:max-content;max-width:100%;margin-top:2px;color:var(--blue);font-weight:700;cursor:pointer;border-radius:4px;}
+footer.disclaimer .dc-full p{margin-top:4px;}
+/* 統計：先講一句話 */
+.sum-lead{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid;border-radius:12px;}
+.sum-big{font-size:15px;line-height:1.5;color:var(--ink);}
+.sum-big .sum-num{margin:0 3px;font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;}
+.sum-big .sum-zone{white-space:nowrap;}
+.sum-sub{font-size:13.5px;line-height:1.55;}
+.sum-sub.strong{font-weight:700;}
+.sum-sub.muted{color:var(--ink-2);}
+#secTotals .totals{margin-top:4px;}
+#secTotals .counts{margin-top:8px;}
+/* 標頭變高，Tab 換欄位時預留標頭高度 */
+@media (min-width:701px) and (min-height:501px){ html{scroll-padding-top:124px;} }
+@media (max-width:700px){
+  .card-sum{font-size:13.5px;}
+  .card-need{font-size:13px;}
+  .none-link{min-height:40px;}
+  .f-tip .help-link{padding:4px 2px;}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;scroll-behavior:auto !important;}
 }
@@ -509,7 +573,7 @@ footer.disclaimer strong{color:var(--ink-2);}
       <h1>公共危險物品管制倍數判定系統</h1>
       <p>研發中心消防安全自主檢核工具</p>
     </div>
-    <p class="mast-meta"><span class="internal">內部使用</span><span class="ver" id="verTag">v3.4.2</span></p>
+    <p class="mast-meta"><span class="internal">內部使用</span><span class="ver" id="verTag">v3.5.0</span></p>
   </div>
 </header>
 
@@ -518,21 +582,23 @@ footer.disclaimer strong{color:var(--ink-2);}
     <div id="draftBanner"></div>
 
     <div class="intro">
-      <p class="intro-line">先填本次填報資料，再照著 SDS 的順序輸入化學品，系統會自動判斷類別與管制量。</p>
-      <details class="guide" id="fullGuide">
-        <summary>查看完整填寫說明</summary>
+      <div class="prep"><!-- v3.5.0：開頭說明縮短為3行，完整說明改為分組的「更多說明」，欄位細節移到各欄的「怎麼填？」 -->
+        <h2 class="prep-title">開始前準備</h2>
         <ol>
-          <li>先在「本次填報資料」選擇<strong>組別</strong>、填寫<strong>填寫人</strong>，並選擇<strong>數量填報基準</strong>（目前存量或預計最大存量）。</li>
-          <li><strong>每筆化學品照 SDS 的順序填，不用自己判斷分類</strong>：第1項產品名稱 → 第2項「危害分類」照抄有出現的物理性危害與級別（例：易燃液體 第2級），再點選圖示核對 → 第3項選「物質」或「混合物」，逐一填成分名稱、CAS No.、含量 → 第9項物質狀態、閃火點等 → 第14項 UN No.、運輸危險分類 → SDS 製表日期 → 存量。</li>
-          <li><strong>系統怎麼判斷</strong>：用 CAS No. 比對內建的附表一列名物質，並向 PubChem（美國國家醫學圖書館的公開化學資料庫）查詢化學結構，判斷成分屬於附表一哪一個「種類」，<strong>新的化學物質只要有 CAS No. 也能判斷</strong>；再與第2項危害分類交叉比對，決定類別與分級；液體另依閃火點判斷第四類。查詢時<strong>只送出 CAS 號碼</strong>，不會送出品名、數量或存放地點；無法連線時只用內建清單與名稱判斷。</li>
-          <li>成分無法辨識、第2項與成分不一致、圖示或運輸分類與第2項矛盾時，系統<strong>不會判定排除</strong>，會列「保守暫估」或「待複核」交消防管理人員確認；每筆結果的「判定說明與依據」會列出系統判斷過程。消防管理人員可在卡片最下方改為「手動指定分類」（v3.1 的做法）；舊草稿的品項維持手動指定。</li>
-          <li><strong>鋼瓶裝的氣體</strong>（甲烷、氫氣、乙炔、丙烷、液化石油氣等）物質狀態選「氣態」，填鋼瓶數與每支容量。高壓氣體不計入管制倍數，匯出時另列「高壓氣體清冊」。</li>
-          <li>閃火點等數值可照SDS原文填寫或直接貼上（例：「&gt;60」「≤21」「20～30」「263 °C - closed cup」「93.3 °C (199.9 °F)」，單位與測法字樣會自動去除）；SDS 寫「無閃火點」「不燃」「不適用」請按<strong>「無閃火點／不燃」</strong>，沒寫請按「未提供」。閃火點 100℃ 以下要填自燃溫度（SDS 沒寫請按「未提供」：除二硫化碳等已知物質外，系統推定高於 100℃ 並註明）、低於 -20℃ 要填沸點（判斷特殊易燃物）。固體請填<strong>熔點</strong>：熔點 40℃ 以下的固體依判定基準屬液體。範圍跨越分類界線時，以可能範圍內最小管制量保守暫估並標示待確認。</li>
-          <li><strong>存量</strong>可寫單位或「每瓶容量×瓶數」（例：20L、500mL×6瓶、18kg）；判定結果要用的單位（公升或公斤）不同時，系統用第9項的<strong>密度／比重</strong>換算。</li>
-          <li>每筆結果標示五種狀態之一：已完成判定、保守暫估、待複核、已確認排除、不在本系統適用範圍。只有「已完成判定」計入已確認小計；有暫估或待複核品項時，總倍數視為<strong>尚未完成確認</strong>。卡片下方會列出「待補資料」，按「前往補填」可直接跳到要補的欄位；資料已如實填寫仍需專業判斷的品項，交由消防管理人員複核。</li>
-          <li><strong>SDS 製表日期必填</strong>：填SDS第16項的製表日期，有修訂日期時填最近一次修訂日期；西元或民國都可以（例：2024/09/09、113/09/09）。依危害性化學品標示及通識規則第15條，安全資料表至少每三年檢討一次，滿三年會提醒。</li>
-          <li>資料會<strong>自動暫存</strong>在這個瀏覽器，也可以按「暫存草稿」或 Ctrl+S（Mac 為 ⌘S）。完成後按<strong>「完成並匯出 Excel」</strong>，檔案含「盤點表」「判定明細」「判定狀態說明」「高壓氣體清冊」四張表，交消防管理人員審核。</li>
-          <li><strong>小技巧</strong>：文字欄位按 Enter 跳到下一欄；新增化學品會沿用上一筆的存放地點；同一化學品放在不同地點可按「複製」；移除後 10 秒內可按「復原」；底部「還有 N 處待補｜下一個」可逐筆跳到要補的欄位；存放地點選單可直接打字快速跳選。</li>
+          <li>準備好每個化學品的 SDS（安全資料表）。</li>
+          <li>先填「本次填報資料」，再照 SDS 第 1、2、3、9、14、16 項的順序逐筆輸入；標「選填」的欄位，SDS 沒寫可以留白。</li>
+          <li>不用自己判斷分類：照抄 SDS，系統會判斷類別與管制量；判斷不了的會交給消防管理人員複核。</li>
+        </ol>
+      </div>
+      <details class="guide" id="fullGuide">
+        <summary>更多說明</summary>
+        <ol>
+          <li><strong>系統怎麼判斷</strong>：用 CAS No. 比對內建的附表一列名物質，並向 PubChem（美國國家醫學圖書館的公開化學資料庫）查詢化學結構，新的化學物質只要有 CAS No. 也能判斷；再與第 2 項危害分類交叉比對，決定類別與分級，液體另依閃火點判斷第四類。查詢時<strong>只送出 CAS 號碼</strong>，無法連線時只用內建清單與名稱判斷。</li>
+          <li><strong>判斷不了時</strong>：成分無法辨識、第 2 項與成分不一致、圖示或運輸分類矛盾時，系統<strong>不會判定排除</strong>，會列「保守暫估」或「待複核」交消防管理人員確認。消防管理人員可在卡片最下方改為「手動指定分類」；舊草稿的品項維持手動指定。</li>
+          <li><strong>五種結果</strong>：已完成判定、保守暫估、待複核、已確認排除、不在本系統適用範圍。只有已完成判定與保守暫估計入倍數；有暫估或待複核品項時，總倍數視為<strong>尚未完成確認</strong>。</li>
+          <li><strong>鋼瓶裝的氣體</strong>（甲烷、氫氣、乙炔、丙烷、液化石油氣等）：物質狀態選「氣態」，填鋼瓶數與每支容量。高壓氣體不計入管制倍數，匯出時另列「高壓氣體清冊」。</li>
+          <li><strong>暫存與匯出</strong>：資料會<strong>自動暫存</strong>在這個瀏覽器，也可以按「暫存草稿」或 Ctrl+S（Mac 為 ⌘S）。完成後按<strong>「完成並匯出 Excel」</strong>，檔案含「盤點表」「判定明細」「判定狀態說明」「高壓氣體清冊」四張表，交消防管理人員審核。</li>
+          <li><strong>小技巧</strong>：文字欄位按 Enter 跳到下一欄；新增化學品會沿用上一筆的存放地點；同一化學品放在不同地點可按「複製」；移除後 10 秒內可按「復原」；底部「還有 N 處待補｜下一個」可逐筆跳到要補的欄位；每一欄的填法與範例，按欄位下方的「怎麼填？」。</li>
         </ol>
       </details>
     </div>
@@ -541,14 +607,14 @@ footer.disclaimer strong{color:var(--ink-2);}
       <h2 class="sec-title" id="basicTitle">本次填報資料</h2>
       <div class="basic-grid">
         <div class="hf" data-hf="dept">
-          <div class="f-label"><label for="deptInput">組別</label><span class="need req" data-hreq="dept">＊必填</span></div>
+          <div class="f-label"><label for="deptInput">組別</label></div>
           <select id="deptInput" aria-required="true" aria-describedby="hm-dept"><option value="">請選擇...</option></select>
           <input type="text" id="deptOther" enterkeyhint="next" placeholder="請輸入組別名稱" aria-label="組別名稱" aria-describedby="hm-dept" style="display:none;">
           <div class="field-msg" id="hm-dept" aria-live="polite"></div>
           <div class="hint-warn" id="deptLegacy" aria-live="polite"></div>
         </div>
         <div class="hf" data-hf="filler">
-          <div class="f-label"><label for="fillerName">填寫人</label><span class="need req" data-hreq="filler">＊必填</span></div>
+          <div class="f-label"><label for="fillerName">填寫人</label></div>
           <input type="text" id="fillerName" enterkeyhint="next" placeholder="姓名" autocomplete="name" aria-required="true" aria-describedby="hm-filler">
           <div class="field-msg" id="hm-filler" aria-live="polite"></div>
         </div>
@@ -557,7 +623,7 @@ footer.disclaimer strong{color:var(--ink-2);}
           <input type="text" id="siteName" enterkeyhint="next" value="研發中心">
         </div>
         <fieldset class="hf hf-basis" data-hf="qtyBasis" aria-describedby="hm-qtyBasis">
-          <legend class="f-label"><span>數量填報基準</span><span class="need req" data-hreq="qtyBasis">＊必填</span></legend>
+          <legend class="f-label"><span>數量填報基準</span></legend>
           <div class="seg" id="qtyBasisGroup">
             <label class="seg-opt"><input type="radio" class="vh" name="qtyBasis" value="current"><span class="seg-title">目前存量</span><span class="seg-desc">現在實際存放的量</span></label>
             <label class="seg-opt"><input type="radio" class="vh" name="qtyBasis" value="max"><span class="seg-title">預計最大存量</span><span class="seg-desc">預計可能存放的最大量</span></label>
@@ -605,9 +671,16 @@ footer.disclaimer strong{color:var(--ink-2);}
 
 <dialog class="dlg" id="appDialog" aria-labelledby="dlgTitle"><div class="dlg-inner" id="dlgInner"></div></dialog>
 
-<footer class="disclaimer">
-  <strong>使用限制與免責說明：</strong>
-  本系統依《公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法》第3條附表一進行輔助試算，供研發人員初步自我檢核，計算結果<strong>不具法規審定效力</strong>。高壓氣體（鋼瓶裝）僅依同辦法第4條登錄鋼瓶數與容量，液化石油氣串接使用量提醒依第7條第3款及第73-1條，均不取代場所之認定。標示「保守暫估」「待複核」之品項，以及分級是否可依原廠SDS認定等事項，應由消防管理人員依同辦法第12條（送認可測試實驗室判定，或以足資判定之原廠SDS等資料提報當地消防機關）辦理。1.0倍為本中心內部控管目標，各場所法定限制由消防管理人員依場所條件認定。「暫存草稿」將資料存於<strong>目前使用的瀏覽器（localStorage）</strong>，換電腦或清除瀏覽器資料將無法取回，正式紀錄請以匯出之Excel為準。成分辨識會以 CAS 號碼查詢 PubChem 公開化學資料庫（只傳送 CAS 號碼，不傳送品名、數量或存放地點）；系統自動判定的類別、種類為輔助判斷，仍應由消防管理人員確認。本系統不取代任何法定審查程序。
+<footer class="disclaimer"><!-- v3.5.0：改為3點重點＋「看全文」，全文內容不變 -->
+  <strong>使用限制與免責說明</strong>
+  <ul class="dc-list">
+    <li>本系統是輔助試算，供研發人員初步自我檢核，<strong>不具法規審定效力</strong>，不取代任何法定審查程序。</li>
+    <li>「保守暫估」「待複核」品項與系統自動判定的類別，都要由消防管理人員確認；1.0 倍是本中心內部控管目標，不是法規門檻。</li>
+    <li>草稿只存在目前使用的瀏覽器，正式紀錄以匯出的 Excel 為準；成分辨識只把 CAS 號碼送到 PubChem 查詢。</li>
+  </ul>
+  <details class="dc-full"><summary>看全文</summary>
+    <p>本系統依《公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法》第3條附表一進行輔助試算，供研發人員初步自我檢核，計算結果<strong>不具法規審定效力</strong>。高壓氣體（鋼瓶裝）僅依同辦法第4條登錄鋼瓶數與容量，液化石油氣串接使用量提醒依第7條第3款及第73-1條，均不取代場所之認定。標示「保守暫估」「待複核」之品項，以及分級是否可依原廠SDS認定等事項，應由消防管理人員依同辦法第12條（送認可測試實驗室判定，或以足資判定之原廠SDS等資料提報當地消防機關）辦理。1.0倍為本中心內部控管目標，各場所法定限制由消防管理人員依場所條件認定。「暫存草稿」將資料存於<strong>目前使用的瀏覽器（localStorage）</strong>，換電腦或清除瀏覽器資料將無法取回，正式紀錄請以匯出之Excel為準。成分辨識會以 CAS 號碼查詢 PubChem 公開化學資料庫（只傳送 CAS 號碼，不傳送品名、數量或存放地點）；系統自動判定的類別、種類為輔助判斷，仍應由消防管理人員確認。本系統不取代任何法定審查程序。</p>
+  </details>
 </footer>
 
 <script>
@@ -702,8 +775,15 @@ v3.4.2（2026/12/06，自v3.4.1修改；附表一條文核對版本仍為R2026.0
 1. 第四類「易燃/可燃液體含量」：混合物成分揭露不完整時，新增「保證上限」＝100%－（水、第六類物質及內建不燃無機物）含量下限合計，即未列出的成分全部當作易燃/可燃液體計，不會低估；保證上限已在40%以下者，自動以上限值套用含量但書，並寫入「暫估假設」；各成分含量下限合計超過100%（資料矛盾）時不計算
 2. 第3項成分表新增「已確認其餘為水」按鈕：成分揭露不完整、已列可燃成分合計40%以下且可能適用含量但書時，顯示已列成分合計、其餘比例、參考線索與注意事項；填寫人確認其餘為水後按下，自動加入「水（SDS第3項未列；填寫人確認其餘為水）」成分（含量＝100%－已列成分含量），並在「暫估假設」記錄為填寫人確認（Excel一併輸出）。系統不會自行假設其餘為水（清潔劑、塗料等可能含SDS未列的可燃成分）
 3. 內建石油系烴類清單（HYDROCARBON_CAS）新增二甲苯混合異構物（1330-20-7）、三甲苯混合異構物（25551-13-7），PubChem查無時不再顯示「成分無法辨識」；只比對CAS No.，不擴充名稱比對。內建清單已辨識但PubChem查無者，成分旁改顯示「PubChem 查無結構；已依內建清單辨識」
-4. 含量但書的資料提醒與欄位說明：有SDS未列出的成分時改為說明按鈕用法；第二石油類但書（含量≤40%）也會提示；Excel「易燃/可燃液體含量」欄，依成分推算的上限標示為「最多X（依成分推算）」 */
-const SYSTEM_VERSION = "3.4.2";
+4. 含量但書的資料提醒與欄位說明：有SDS未列出的成分時改為說明按鈕用法；第二石油類但書（含量≤40%）也會提示；Excel「易燃/可燃液體含量」欄，依成分推算的上限標示為「最多X（依成分推算）」
+v3.5.0（2026/12/08，自v3.4.2修改；只改畫面：判定規則、數值解析、倍數計算、草稿格式與Excel欄位均未變更，附表一條文核對版本仍為R2026.09；依「版面簡化：參考網站與建議」第一批1～6項）
+1. 結果搬到卡片最上面：卡片標頭（收合時也看得到）直接顯示類別與種類、管制量、存量、管制倍數；有待補資料時多一行「還缺 N 項：…［前往補填］」（取代原「待補 N 項」標籤）
+2. 一次只開一筆：點開某一筆、按「前往補填」、從統計表或「下一個」跳到某一筆、新增或複製時，其他品項自動收合（打字中途不會自己收起來）；「全部展開」仍可一次打開全部；收合時已完成的品項顏色較淡
+3. 說明需要時才看：系統自動判定的卡片，欄位旁不再重複段落標題已寫的「SDS 第 X 項」；每欄提示只留一句，範例與補充收進「怎麼填？」；拿掉「必填／已填／建議填寫」小標，只標「選填」（建議填寫的欄位提示「沒填可能被從嚴暫估」）；「未提供」按鈕改為文字連結「SDS 沒寫」，功能不變（仍填入「無」）
+4. 開頭改為「開始前準備」3行，完整填寫說明改為分組的「更多說明」；頁尾免責說明改為3點＋「看全文」（全文不變）
+5. 判定說明分兩層：卡片下方只留一句結論與要做的事（待複核顯示第一項原因）；「判定說明與依據」內依序為判定結果、待複核原因、缺少資料、資料提醒、判定說明、暫估假設、可能結果、系統判斷過程，判定依據放最後、字小一號；品項識別碼移入其中
+6. 右側統計先講一句話：「合計 X 倍（含保守暫估），低於／已達內部預警值或管制基準」＋量尺；「待複核未計入，實際倍數可能更高」的警語保留；各小計與5種狀態件數收進「看明細」 */
+const SYSTEM_VERSION = "3.5.0";
 { const vt = document.getElementById("verTag"); if(vt) vt.textContent = `v${SYSTEM_VERSION}`; } // v3.4.1：畫面右上角版本標示自動跟隨系統版本
 const RULE_VERSION = "R2026.09｜附表一（以行政院公報第031卷第125期 2025/07/07 刊載版本及使用者提供之附表一PDF交叉查核）；查核日期 2026/09/23";
 const DRAFT_KEY = "sdsToolDraft_v1";   // 沿用舊鍵名，以便讀取舊草稿
@@ -3185,7 +3265,8 @@ const ui = {
   autosaveReady:true,       // 有尚未處理的舊草稿時為 false，避免自動暫存覆蓋
   autosaveTimer:null, autoSaved:false,
   deptLegacy:"",            // 舊草稿組別不在新清單時的原文字
-  autoFocus:null            // 系統自動放游標的欄位：使用者沒輸入就離開時，不算「操作過」
+  autoFocus:null,           // 系統自動放游標的欄位：使用者沒輸入就離開時，不算「操作過」
+  helpOpen:new Set()        // v3.5.0：`${id}:${欄位}`：展開「怎麼填？」的欄位（只存在畫面，不寫入草稿）
 };
 const SVG = p => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
 const ICON = {
@@ -3214,8 +3295,8 @@ function statusBadge(status){ return `<span class="badge st-${status}">${ICON[st
 
 /* ===== 新增與移除 ===== */
 function addChemical(){
-  // 新增時，其他已填品項自動收合（標頭仍顯示品名、存放地點、判定狀態，可隨時展開）
-  chemicals.forEach(x => { if(!isBlankItem(x)) ui.collapsed.add(x.id); });
+  // 新增時，其他品項自動收合（標頭仍顯示品名、存放地點、判定結果，可隨時展開）（v3.5.0：空白品項也收合，一次只開一筆）
+  chemicals.forEach(x => ui.collapsed.add(x.id));
   const c = newChemical();
   // v3.1：只沿用上一筆的存放地點，其餘欄位一律空白
   const prev = chemicals[chemicals.length - 1];
@@ -3242,6 +3323,7 @@ function removeChemical(id){
   chemicals.splice(idx, 1);
   ui.collapsed.delete(id); ui.reveal.delete(id); ui.prefilled.delete(id);
   [...ui.touched].forEach(k => { if(k.startsWith(`${id}:`)) ui.touched.delete(k); });
+  [...ui.helpOpen].forEach(k => { if(k.startsWith(`${id}:`)) ui.helpOpen.delete(k); });   // v3.5.0
   markDirty();
   renderAll();
   const next = chemicals[Math.min(idx, chemicals.length - 1)];
@@ -3277,7 +3359,7 @@ function duplicateChemical(id){
   const fresh = newChemical();
   const copy = Object.assign(JSON.parse(JSON.stringify(chemicals[idx])), { id:fresh.id, itemId:fresh.itemId, location:"", locationOther:"", quantity:"" });
   delete copy.migrated;
-  chemicals.forEach(x => { if(!isBlankItem(x)) ui.collapsed.add(x.id); });
+  chemicals.forEach(x => ui.collapsed.add(x.id));   // v3.5.0：一次只開一筆
   chemicals.splice(idx + 1, 0, copy);
   ui.collapsed.delete(copy.id);
   markDirty(); renderAll();
@@ -3292,16 +3374,32 @@ function duplicateChemical(id){
 const RECOMMEND_TEXT = "建議填寫（沒填可能被從嚴暫估）";
 const fid = (c, f) => `f-${c.id}-${f}`;
 function needTag(o, f){
-  if(o.dyn) return `<span class="need dyn opt" data-dyn="${f}">選填</span>`;   // v3.2：依閃火點變動
-  return o.required ? `<span class="need req"${f ? ` data-req="${f}"` : ""}>＊必填</span>`
-    : o.recommend ? `<span class="need rec">建議填寫</span>`
-    : o.optional ? `<span class="need opt">選填</span>` : "";
+  if(o.dyn) return `<span class="need dyn opt" data-dyn="${f}">選填</span>`;   // v3.2：依閃火點變動（v3.5.0：要填時不顯示）
+  return o.optional && !o.recommend ? `<span class="need opt">選填</span>` : "";   // v3.5.0：只標「選填」；必填、建議填寫不再加小標（建議填寫改在提示寫「沒填可能被從嚴暫估」）
 }
+/* v3.5.0：系統自動判定的卡片，段落標題已寫「SDS 第 X 項」時，欄位旁不再重複（項次不同的欄位照舊顯示） */
+const AUTO_SEC_SDS = { hz:"第 2 項", ghs:"第 2 項", substanceType:"第 3 項", components:"第 3 項", physicalState:"第 9 項", flashPoint:"第 9 項",
+  meltingPoint:"第 9 項", boilingPoint:"第 9 項", autoIgnition:"第 9 項", burnPoint:"第 9 項", soluble:"第 9 項", density:"第 9 項",
+  unNo:"第 14 項", transportClass:"第 14 項", sdsDate:"第 16 項" };
+const sdsTagShown = (c, f, sds) => !!sds && !(c && c.classMode === "auto" && AUTO_SEC_SDS[f] === sds);
 function labelRow(c, f, label, o){
-  return `<div class="f-label"><label for="${fid(c, f)}">${label}</label>${o.sds ? `<span class="sds-ref">SDS ${esc(o.sds)}</span>` : ""}${needTag(o, f)}</div>`;
+  return `<div class="f-label"><label for="${fid(c, f)}">${label}</label>${sdsTagShown(c, f, o.sds) ? `<span class="sds-ref">SDS ${esc(o.sds)}</span>` : ""}${needTag(o, f)}</div>`;
 }
 function tipText(o){ return [o.tip, o.recommend ? "沒填可能被從嚴暫估" : ""].filter(Boolean).join("；"); }
-function tipRow(c, f, o){ const t = tipText(o); return t ? `<div class="f-tip" id="t-${c.id}-${f}">${t}</div>` : ""; }
+/* v3.5.0：提示只留一句；範例與補充（o.more）收進「怎麼填？」，按了才顯示 */
+function helpLink(c, f){ const open = ui.helpOpen.has(`${c.id}:${f}`); return `<button type="button" class="help-link" data-help="${f}" data-id="${c.id}" aria-expanded="${open}" aria-controls="fh-${c.id}-${f}">怎麼填？</button>`; }
+function helpBox(c, f, more){ return `<div class="f-help" id="fh-${c.id}-${f}"${ui.helpOpen.has(`${c.id}:${f}`) ? "" : " hidden"}>${esc(more)}</div>`; }
+function tipRow(c, f, o){
+  const t = tipText(o);
+  if(!t && !o.more) return "";
+  return `<div class="f-tip">${t ? `<span id="t-${c.id}-${f}">${t}</span>` : ""}${o.more ? helpLink(c, f) : ""}</div>${o.more ? helpBox(c, f, o.more) : ""}`;
+}
+function toggleHelp(id, f, btn){
+  const k = `${id}:${f}`, open = !ui.helpOpen.has(k);
+  if(open) ui.helpOpen.add(k); else ui.helpOpen.delete(k);
+  const box = document.getElementById(`fh-${id}-${f}`); if(box) box.hidden = !open;
+  if(btn) btn.setAttribute("aria-expanded", String(open));
+}
 function describedBy(c, f, o){ return [tipText(o || {}) ? `t-${c.id}-${f}` : "", `m-${c.id}-${f}`].filter(Boolean).join(" "); }
 function fieldBox(c, f, inner, o){
   o = o || {};
@@ -3315,7 +3413,7 @@ function selectField(c, field, label, options, o){
     <select id="${fid(c, field)}" data-field="${field}" data-id="${c.id}" aria-describedby="${describedBy(c, field, o)}"${o.required ? ' aria-required="true"' : ""}>${opts}</select>
     ${tipRow(c, field, o)}`, o);
 }
-function noneBtn(c, field){ return `<button type="button" class="chip-btn fill-none-btn" data-fillnone="${field}" data-id="${c.id}">未提供</button>`; }
+function noneBtn(c, field){ return `<button type="button" class="none-link fill-none-btn" data-fillnone="${field}" data-id="${c.id}" title="SDS 沒有寫這一項時按這裡（記為「SDS未提供」）">SDS 沒寫</button>`; } // v3.5.0：原「未提供」按鈕改為文字連結，功能不變
 function measureField(c, field, label, o){
   o = o || {};
   const quick = (o.quickFill || []).map(([v, l]) =>
@@ -3335,11 +3433,12 @@ function textField(c, field, label, o){
 }
 function qtyField(c, unit){
   const b = QTY_BASIS_LABEL[currentQtyBasis()];
-  const tip = (b ? `依「${b}」填寫` : "請先在「本次填報資料」選擇數量填報基準") + `；只填數字時以${QTY_UNIT_WORD[unit]}計，也可寫單位或「每瓶容量×瓶數」（例：${unit === "L" ? "500mL×6瓶" : "500g×4瓶"}）；單位不同時用密度換算`;
+  const tip = (b ? `依「${b}」填寫` : "請先在「本次填報資料」選擇數量填報基準") + `；只填數字時以${QTY_UNIT_WORD[unit]}計`;   // v3.5.0：其餘收進「怎麼填？」
+  const more = `也可寫單位或「每瓶容量×瓶數」（例：${unit === "L" ? "500mL×6瓶" : "500g×4瓶"}）；單位不同時用密度換算。`;
   return fieldBox(c, "quantity", `${labelRow(c, "quantity", `存量（${QTY_UNIT_WORD[unit]}）`, { required:true })}
     <input type="text" class="num-input" id="${fid(c, "quantity")}" data-field="quantity" data-id="${c.id}" value="${esc(c.quantity)}"
       placeholder="例：${unit === "L" ? "20" : "1.5"}" autocomplete="off" enterkeyhint="next" aria-required="true" aria-describedby="t-${c.id}-quantity m-${c.id}-quantity">
-    <div class="f-tip" id="t-${c.id}-quantity">${esc(tip)}</div>
+    <div class="f-tip"><span id="t-${c.id}-quantity">${esc(tip)}</span>${helpLink(c, "quantity")}</div>${helpBox(c, "quantity", more)}
     <div class="parse-hint" data-parse="quantity" data-pid="${c.id}" data-ptype="qty"></div>`) + densityField(c);
 }
 function ghsBlock(c){
@@ -3347,13 +3446,15 @@ function ghsBlock(c){
       <input type="checkbox" class="vh" data-field="${field}" data-id="${c.id}"${c[field] ? " checked" : ""}>
       <span class="ghs-check">${ICON.check}</span>
       ${img ? `<img src="${img}" alt="">` : `<span class="ghs-none-icon" aria-hidden="true">∅</span>`}<span class="ghs-name">${label}</span></label>`;
-  return fieldBox(c, "ghs", `<fieldset class="ghs-set" aria-describedby="t-${c.id}-ghs m-${c.id}-ghs">
-      <legend class="f-label"><span>危害圖示</span><span class="sds-ref">SDS 第 2 項</span><span class="need req" data-req="ghs">＊必填</span></legend>
+  const auto = c.classMode === "auto";   // v3.5.0
+  return fieldBox(c, "ghs", `<fieldset class="ghs-set" aria-describedby="${auto ? "" : `t-${c.id}-ghs `}m-${c.id}-ghs">
+      <legend class="f-label"><span>危害圖示</span>${auto ? "" : `<span class="sds-ref">SDS 第 2 項</span>`}</legend>
       <p class="ghs-q">你的 SDS 第 2 項有出現哪些圖示？<span class="sub">可複選；都沒有請選「皆無」</span></p>
       <div class="ghs-grid">
         ${opt("ghsOxid", GHS_ICON_OXID, "氧化劑")}${opt("ghsExplos", GHS_ICON_EXPLOS, "爆炸物")}${opt("ghsFlamme", GHS_ICON_FLAMME, "易燃物")}${opt("ghsNone", "", "皆無")}
       </div>
-      <div class="f-tip" id="t-${c.id}-ghs">${c.classMode === "auto" ? "圖示用來核對上面的危害分類；兩者不一致時，系統會列為待確認。" : "圖示僅供參考，仍需填寫下方分類資料。"}</div>
+      ${auto ? `<div class="f-tip">${helpLink(c, "ghs")}</div>${helpBox(c, "ghs", "圖示用來核對上面的危害分類；兩者不一致時，系統會列為待確認。")}`
+        : `<div class="f-tip" id="t-${c.id}-ghs">圖示僅供參考，仍需填寫下方分類資料。</div>`}
     </fieldset>`, { wide:true });
 }
 function identityFields(c){
@@ -3382,7 +3483,7 @@ function sdsDateField(c){
   return fieldBox(c, "sdsDate", `${labelRow(c, "sdsDate", "SDS 製表日期", { required:true, sds:"第 16 項" })}
     <input type="text" id="${fid(c, "sdsDate")}" data-field="sdsDate" data-id="${c.id}" value="${esc(c.sdsDate)}" placeholder="例：2024/09/09 或 113/09/09"
       autocomplete="off" enterkeyhint="next" aria-required="true" aria-describedby="t-${c.id}-sdsDate m-${c.id}-sdsDate">
-    <div class="f-tip" id="t-${c.id}-sdsDate">有修訂日期時，填最近一次修訂日期</div>
+    <div class="f-tip"><span id="t-${c.id}-sdsDate">有修訂日期時，填最近一次修訂日期</span>${helpLink(c, "sdsDate")}</div>${helpBox(c, "sdsDate", "西元或民國都可以（例：2024/09/09、113/09/09）。依危害性化學品標示及通識規則第15條，安全資料表至少每三年檢討一次，滿三年會提醒。")}
     <div class="parse-hint" data-parse="sdsDate" data-pid="${c.id}" data-ptype="sdsdate"></div>
     <div class="sds-age" data-sdsage="${c.id}" aria-live="polite"></div>`);
 }
@@ -3472,11 +3573,11 @@ function liquidFields(c, withQty){
   const comp = c.composition;
   return `<div class="field-grid">
     ${selectField(c, "composition", "主要成分類型", [["","請選擇..."],["general","一般化學品／石油系產品（非下列兩類）"],["alcohol","甲醇、乙醇、正丙醇、異丙醇（含變性酒精）為主成分"],["plantoil","動物脂肪或植物種子、果肉萃取之油脂"],["unknown","不確定"]], { required:true, sds:"第 3 項", tip:"看成分名稱判斷" })}
-    ${measureField(c, "flashPoint", "閃火點（℃）", { required:true, sds:"第 9 項", tip:"可照 SDS 原文填，例：-20、>60、≤21、20～30；SDS 寫「無閃火點」「不燃」「不適用」請按「無閃火點／不燃」", placeholder:"例：-20 或 >60", noneBtn:c.category === "unsure", quickFill:[["無閃火點","無閃火點／不燃"]] })}
+    ${measureField(c, "flashPoint", "閃火點（℃）", { required:true, sds:"第 9 項", tip:"可照 SDS 原文填，例：-20、>60", more:"也可以填 ≤21、20～30。SDS 寫「無閃火點」「不燃」「不適用」請按「無閃火點／不燃」。", placeholder:"例：-20 或 >60", noneBtn:c.category === "unsure", quickFill:[["無閃火點","無閃火點／不燃"]] })}
     ${measureField(c, "boilingPoint", "沸點（℃）", { dyn:true, sds:"第 9 項", tip:"閃火點低於 -20℃ 時必填", noneBtn:true })}
-    ${measureField(c, "autoIgnition", "自燃溫度（℃）", { dyn:true, sds:"第 9 項", tip:"閃火點 100℃ 以下時必填（判斷特殊易燃物）；SDS 沒寫按「未提供」", noneBtn:true })}
+    ${measureField(c, "autoIgnition", "自燃溫度（℃）", { dyn:true, sds:"第 9 項", tip:"閃火點 100℃ 以下時必填（判斷特殊易燃物）；SDS 沒寫請按「SDS 沒寫」", noneBtn:true })}
     ${measureField(c, "burnPoint", "燃燒點（℃）", { optional:true, sds:"第 9 項", tip:"第二石油類但書會用到", noneBtn:true })}
-    ${measureField(c, "content", "易燃/可燃液體含量（重量%）", { recommend:RECOMMEND_TEXT, sds:"第 3 項", tip:"單一成分的純物質，按「純物質（100%）」；沒填時不套用含量但書", noneBtn:true, type:"percent", placeholder:"例：100 或 30～60", quickFill:[["100","純物質（100%）"]], span2:true })}
+    ${measureField(c, "content", "易燃/可燃液體含量（重量%）", { recommend:RECOMMEND_TEXT, sds:"第 3 項", tip:"單一成分的純物質，按「純物質（100%）」", more:"沒填時不套用含量但書（第二～四石油類「含量40%以下」等），結果不會低估。", noneBtn:true, type:"percent", placeholder:"例：100 或 30～60", quickFill:[["100","純物質（100%）"]], span2:true })}
     ${selectField(c, "soluble", "水溶性", [["unknown","不確定"],["soluble","水溶性（與等量水混合均勻不分層）"],["insoluble","非水溶性（不溶、微溶或會分層）"]], { sds:"第 9 項", tip:"看溶解度；不確定時以較小管制量暫估" })}
     ${comp === "alcohol" ? measureField(c, "alcoholContent", "酒精含量（重量%）", { required:true, sds:"第 3 項", noneBtn:true, type:"percent", placeholder:"例：95" }) : ""}
     ${comp === "alcohol" ? selectField(c, "aqueous", "其餘成分是否主要為水", [["","請選擇..."],["yes","是，為酒精水溶液"],["no","否，含其他溶劑或成分"],["unknown","不確定"]], { sds:"第 3 項" }) : ""}
@@ -3496,7 +3597,7 @@ function gasFields(c){
         <div class="parse-hint" data-parse="cylinders" data-pid="${c.id}" data-ptype="gascount"></div>`)}
       ${fieldBox(c, "cylinderSize", `${labelRow(c, "cylinderSize", "每支容量", { required:true })}
         <input type="text" inputmode="decimal" id="${fid(c, "cylinderSize")}" data-field="cylinderSize" data-id="${c.id}" value="${esc(c.cylinderSize)}" placeholder="只填一個數字，例：7" autocomplete="off" enterkeyhint="next" aria-required="true" aria-describedby="t-${c.id}-cylinderSize m-${c.id}-cylinderSize">
-        <div class="f-tip" id="t-${c.id}-cylinderSize">看鋼瓶標示或出貨單；例：47 公升、充填 15 MPa 的鋼瓶約 7 立方公尺</div>
+        <div class="f-tip"><span id="t-${c.id}-cylinderSize">看鋼瓶標示或出貨單</span>${helpLink(c, "cylinderSize")}</div>${helpBox(c, "cylinderSize", "例：47 公升、充填 15 MPa 的鋼瓶約 7 立方公尺。")}
         <div class="parse-hint" data-parse="cylinderSize" data-pid="${c.id}" data-ptype="gassize"></div>`)}
       ${selectField(c, "cylinderUnit", "容量單位", [["","請選擇..."],["m3","立方公尺（m³）：壓縮氣體"],["kg","公斤（kg）：液化氣體"]], { required:true, tip:unitHint })}
     </div>
@@ -3590,8 +3691,8 @@ function hzBlock(c){
     return `<div class="hz-item${on ? " is-on" : ""}"><label class="hz-check"><input type="checkbox" data-field="${d.key}__on" data-id="${c.id}"${on ? " checked" : ""}>
         <span><b>${d.label}</b><small>${esc(d.en)}</small></span></label>${lvl}</div>`;
   }).join("");
-  return fieldBox(c, "hz", `<fieldset class="hz-set" aria-describedby="t-${c.id}-hz m-${c.id}-hz">
-      <legend class="f-label"><span>危害分類（物理性危害）</span><span class="sds-ref">SDS 第 2 項</span><span class="need req" data-req="hz">＊必填</span></legend>
+  return fieldBox(c, "hz", `<fieldset class="hz-set" aria-describedby="m-${c.id}-hz">
+      <legend class="f-label"><span>危害分類（物理性危害）</span></legend>
       <p class="ghs-q">SDS 第 2 項「危害分類」有寫哪些？<span class="sub">照抄有出現的項目和級別；健康、環境危害不用勾</span></p>
       <div class="hz-grid">${items}</div>
       <div class="hz-alt">
@@ -3600,7 +3701,7 @@ function hzBlock(c){
         <label class="checkbox-field"><input type="checkbox" data-field="hzUnknown" data-id="${c.id}"${c.hzUnknown ? " checked" : ""}>
           <span>SDS 第 2 項沒有危害分類／看不懂</span></label>
       </div>
-      <div class="f-tip" id="t-${c.id}-hz">例：寫「易燃液體 第2級」或「Flammable liquids Category 2」→ 勾「易燃液體」再選第2級。系統用這一項判斷分級，並交叉核對成分。</div>
+      <div class="f-tip">${helpLink(c, "hz")}</div>${helpBox(c, "hz", "例：寫「易燃液體 第2級」或「Flammable liquids Category 2」→ 勾「易燃液體」再選第2級。系統用這一項判斷分級，並交叉核對成分。")}
     </fieldset>`, { wide:true });
 }
 
@@ -3651,11 +3752,11 @@ function compBlock(c, r){
       <div class="comp-res" data-compres="${c.id}:${i}" aria-live="polite">${compBadge(info[i])}</div>
     </div>`;
   }).join("");
-  const box = c.substanceType ? fieldBox(c, "components", `<div class="f-label"><span>${pure ? "成分" : "成分（逐一照抄）"}</span><span class="sds-ref">SDS 第 3 項</span><span class="need req" data-req="components">＊必填</span></div>
+  const box = c.substanceType ? fieldBox(c, "components", `<div class="f-label"><span>${pure ? "成分" : "成分（逐一照抄）"}</span></div>
       <div class="comp-list">${rowHtml}</div>
       ${!pure ? `<button type="button" class="chip-btn add-comp" data-addcomp="${c.id}">＋ 新增一個成分</button>` : ""}
       ${!pure ? `<div class="rest-water" data-restwater-for="${c.id}" aria-live="polite">${restWaterHtml(c, r)}</div>` : ""}
-      <div class="f-tip" id="t-${c.id}-components">${pure ? "填第 3 項的化學名稱與 CAS No.；" : "每個成分都填名稱、CAS No.、含量；SDS 沒寫 CAS No. 按「無」；"}系統會用 CAS No. 比對附表一列名物質並查詢化學結構（只送出 CAS 號碼）。</div>`, { wide:true }) : "";
+      <div class="f-tip"><span id="t-${c.id}-components">${pure ? "填第 3 項的化學名稱與 CAS No." : "每個成分都填名稱、CAS No.、含量；SDS 沒寫 CAS No. 按「無」"}</span>${helpLink(c, "components")}</div>${helpBox(c, "components", "系統會用 CAS No. 比對附表一列名物質並查詢化學結構（只送出 CAS 號碼）；成分下方會顯示辨識結果。")}`, { wide:true }) : "";
   return `${typeSel}${box}`;
 }
 
@@ -3709,17 +3810,19 @@ const meltLiq = meltLiquidItem(c); // v3.4：熔點40℃以下之固體依液體
   if(liquid || solid){
     h += measureField(c, "flashPoint", "閃火點（℃）", (liquid || meltLiq)
 ? { required:true, sds:"第 9 項", noneBtn:true, quickFill:[["無閃火點","無閃火點／不燃"]], placeholder:"例：-20 或 >60",
-          tip:"照 SDS 原文填或直接貼上，例：-20、>60、20～30、263 °C - closed cup；寫「不適用」「無閃火點」「不燃」請按「無閃火點／不燃」，沒寫按「未提供」" }
+          tip:"照 SDS 原文填或直接貼上", more:"例：-20、>60、20～30、263 °C - closed cup（單位與測法字樣會自動去除）。寫「不適用」「無閃火點」「不燃」請按「無閃火點／不燃」；沒寫按「SDS 沒寫」。" }
       : { optional:true, sds:"第 9 項", noneBtn:true, placeholder:"例：35", tip:"固體閃火點未達 40℃ 屬第二類易燃性固體；SDS 沒寫可留白" });
 }
-if(solid) h += measureField(c, "meltingPoint", "熔點（℃）", { optional:true, sds:"第 9 項", noneBtn:true, placeholder:"例：32 或 27～30", tip:"熔點 40℃ 以下的固體，依判定基準屬「液體」，填了會顯示沸點、水溶性等液體欄位（例：二環戊二烯約 33℃）；SDS 沒寫可留白或按「未提供」" }); // v3.3
+if(solid) h += measureField(c, "meltingPoint", "熔點（℃）", { optional:true, sds:"第 9 項", noneBtn:true, placeholder:"例：32 或 27～30", tip:"熔點 40℃ 以下的固體，依判定基準屬「液體」", more:"填了會顯示沸點、水溶性等液體欄位（例：二環戊二烯約 33℃）；SDS 沒寫可留白或按「SDS 沒寫」。" }); // v3.3（v3.5.0：補充收進「怎麼填？」）
   if(liquid || meltLiq){ // v3.4
 h += measureField(c, "boilingPoint", "沸點（℃）", { dyn:true, sds:"第 9 項", tip:"閃火點低於 -20℃ 時必填（判斷特殊易燃物）", noneBtn:true });
-    h += measureField(c, "autoIgnition", "自燃溫度（℃）", { dyn:true, sds:"第 9 項", tip:"閃火點 100℃ 以下時必填（判斷特殊易燃物）；SDS 沒寫按「未提供」", noneBtn:true });
+    h += measureField(c, "autoIgnition", "自燃溫度（℃）", { dyn:true, sds:"第 9 項", tip:"閃火點 100℃ 以下時必填（判斷特殊易燃物）；SDS 沒寫請按「SDS 沒寫」", noneBtn:true });
     h += measureField(c, "burnPoint", "燃燒點（℃）", { optional:true, sds:"第 9 項", tip:"第二石油類但書會用到", noneBtn:true });
-    h += measureField(c, "content", "易燃/可燃液體含量（重量%）", { recommend:RECOMMEND_TEXT, sds:"第 3 項", noneBtn:true, type:"percent",
+    { const H = D && D.contentHint && D.contentHint.hi <= 40 ? D.contentHint : null, restOut = H && H.covHi < 99 && H.rest > 0;   // v3.5.0：提示只留一句，做法收進「怎麼填？」
+    h += measureField(c, "content", "易燃/可燃液體含量（重量%）", { recommend:contentAuto ? "" : RECOMMEND_TEXT, sds:"第 3 項", noneBtn:true, type:"percent",
       placeholder:contentAuto ? `留白＝自動以 ${contentAuto}% 計` : "例：100 或 30～60",
-      tip:contentAuto ? (D.contentUb ? `依第 3 項推算最多 ${contentAuto}%（沒列出的成分全部當可燃計），已在 40% 以下；要修正再填` : `依第 3 項成分自動以 ${contentAuto}% 計（水、過氧化氫、不燃無機物不計）；要修正再填`) : (D && D.contentHint && D.contentHint.hi <= 40 ? (D.contentHint.covHi < 99 && D.contentHint.rest > 0 ? `第 3 項列出的可燃成分合計最多 ${qtyNum(D.contentHint.hi)}%，其餘約 ${qtyNum(D.contentHint.rest)}% 未列出；確認其餘為水可按第 3 項的「已確認其餘為水」，其餘為不燃無機物可填 ${qtyNum(D.contentHint.hi)}` : `第 3 項列出的可燃成分合計最多 ${qtyNum(D.contentHint.hi)}%，其餘約 ${qtyNum(D.contentHint.rest)}% 未揭露；確認其餘為水或不燃無機物後，可填 ${qtyNum(D.contentHint.hi)}`) : "水溶液或含不燃成分時填；沒填時不套用含量但書") }); // v3.4（v3.4.2：推算上限、按鈕說明）
+      tip:contentAuto ? (D.contentUb ? `依第 3 項推算最多 ${contentAuto}%（沒列出的成分全部當可燃計），已在 40% 以下；要修正再填` : `依第 3 項成分自動以 ${contentAuto}% 計（水、過氧化氫、不燃無機物不計）；要修正再填`) : (H ? (restOut ? `第 3 項列出的可燃成分合計最多 ${qtyNum(H.hi)}%，其餘約 ${qtyNum(H.rest)}% 未列出` : `第 3 項列出的可燃成分合計最多 ${qtyNum(H.hi)}%，其餘約 ${qtyNum(H.rest)}% 未揭露`) : "水溶液或含不燃成分時填"),
+      more:contentAuto ? "" : H ? (restOut ? `確認其餘為水可按第 3 項的「已確認其餘為水」；其餘為不燃無機物可填 ${qtyNum(H.hi)}。` : `確認其餘為水或不燃無機物後，可填 ${qtyNum(H.hi)}。`) : "沒填時不套用含量但書（第二～四石油類「含量40%以下」等），結果不會低估。" }); } // v3.4（v3.4.2：推算上限、按鈕說明）
     h += selectField(c, "soluble", "水溶性", [["unknown","不確定"],["soluble","水溶性（與等量水混合均勻不分層）"],["insoluble","非水溶性（不溶、微溶或會分層）"]], { sds:"第 9 項", tip:"看溶解度；不確定時以較小管制量暫估" });
   }
   if(liquid || solid) h += densityField(c);
@@ -3753,20 +3856,20 @@ function autoExtraBlock(c, r){
 function sdsMetaBlock(c){
   return `<div class="field-grid">
     ${textField(c, "unNo", "UN No.", { required:true, sds:"第 14 項", placeholder:"例：1090", noneBtn:true })}
-    ${selectField(c, "transportClass", "運輸危險分類", TRANSPORT_OPTS, { recommend:"建議填寫", sds:"第 14 項", tip:"有副危險性時選主要類別；用來核對第 2 項" })}
+    ${selectField(c, "transportClass", "運輸危險分類", TRANSPORT_OPTS, { recommend:"建議填寫", sds:"第 14 項", tip:"有副危險性時選主要類別", more:"用來核對第 2 項危害分類；兩者不一致時，系統會列為待確認。" })}
     ${sdsDateField(c)}
   </div>`;
 }
 /* 存量（可選單位；可寫「每瓶容量×瓶數」） */
 function autoQtyField(c){
   const b = QTY_BASIS_LABEL[currentQtyBasis()];
-  const tip = (b ? `依「${b}」填總量` : "請先在「本次填報資料」選擇數量填報基準") + "；可寫單位或「每瓶容量×瓶數」，例：20L、18kg、4L×3瓶";
+  const tip = b ? `依「${b}」填總量` : "請先在「本次填報資料」選擇數量填報基準";   // v3.5.0：其餘收進「怎麼填？」
   const units = [["","選單位"],["L","公升 L"],["mL","毫升 mL"],["kg","公斤 kg"],["g","公克 g"]];
   return fieldBox(c, "quantity", `${labelRow(c, "quantity", "存量", { required:true })}
     <div class="input-row"><input type="text" class="num-input" id="${fid(c, "quantity")}" data-field="quantity" data-id="${c.id}" value="${esc(c.quantity)}"
       placeholder="例：20 或 4L×3瓶" autocomplete="off" enterkeyhint="next" aria-required="true" aria-describedby="t-${c.id}-quantity m-${c.id}-quantity">
       <select class="unit-select" data-field="qtyUnit" data-id="${c.id}" aria-label="存量單位">${units.map(([v, l]) => `<option value="${v}"${c.qtyUnit === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>
-    <div class="f-tip" id="t-${c.id}-quantity">${esc(tip)}</div>
+    <div class="f-tip"><span id="t-${c.id}-quantity">${esc(tip)}</span>${helpLink(c, "quantity")}</div>${helpBox(c, "quantity", "可寫單位或「每瓶容量×瓶數」，例：20L、18kg、4L×3瓶；公升與公斤不同時，用第 9 項的密度換算。")}
     <div class="parse-hint" data-parse="quantity" data-pid="${c.id}" data-ptype="qty"></div>`);
 }
 function renderAutoBody(c, r){
@@ -4041,8 +4144,8 @@ function fieldMsgText(c, f){
     case "sdsDate": return "請填寫 SDS 製表日期（SDS 第 16 項），例：2024/09/09 或 113/09/09";
     case "category": return "請選擇分類；無法確認時可選「不確定」";
     case "subtype": return c.category === "gas_cylinder" || c.classMode === "auto" ? "請選擇氣體種類" : "請選擇種類；都不符合可選「不確定 / 以上皆無」";
-    case "casNo": return "請填寫 CAS No.；SDS 沒有時按「未提供」";
-    case "unNo": return "請填寫 UN No.；SDS 沒有時按「未提供」";
+    case "casNo": return "請填寫 CAS No.；SDS 沒有時按「SDS 沒寫」";
+    case "unNo": return "請填寫 UN No.；SDS 沒有時按「SDS 沒寫」";
     case "ghs": return "請點選 SDS 第 2 項出現的圖示；都沒有請選「皆無」";
     case "quantity": return c.classMode === "auto" ? "請填寫存量並選單位，例：20 公升或 4L×3瓶" : "請填寫存量，例：20 或 4L×3瓶";
     case "flashPoint": return "請填寫閃火點，可照 SDS 原文填，例：-20、>60";
@@ -4055,7 +4158,7 @@ function fieldMsgText(c, f){
     case "cylinders": return "請填寫鋼瓶數，例：2";
     case "cylinderSize": return "請填寫每支容量，例：7";
     case "cylinderUnit": return "請選擇容量單位";
-    default: return MEASURE_TYPE[f] ? `請填寫${fieldLabel(c, f)}；SDS 沒有時按「未提供」` : `請選擇${fieldLabel(c, f)}`;
+    default: return MEASURE_TYPE[f] ? `請填寫${fieldLabel(c, f)}；SDS 沒有時按「SDS 沒寫」` : `請選擇${fieldLabel(c, f)}`;
   }
 }
 
@@ -4074,35 +4177,63 @@ function resultFacts(r){
   if(r.ratio != null) f.push([r.status === STATUS.PROVISIONAL ? "暫估倍數" : "管制倍數", `${fmtRatio(r.ratio)} ×`]);
   return f.length ? `<dl class="cs-facts">${f.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "";
 }
-function resultDetails(r){
-  return `<dl class="r-details">${r.explanation ? `<dt>判定說明</dt><dd>${esc(r.explanation)}</dd>` : ""}
-    ${r.autoTrace && r.autoTrace.length ? listBlock("系統判斷過程", r.autoTrace) : ""}
-    ${listBlock("判定依據", r.basis)}${r.possibilities.length > 1 ? listBlock("可能結果", r.possibilities) : ""}
-    ${listBlock("缺少資料", r.missing)}${listBlock("暫估假設", r.assumptions)}
-    ${listBlock("待複核原因", r.reviewReasons)}${listBlock("資料提醒", r.dataWarnings)}</dl>`;
+/* v3.5.0：第2層（點開才看）：判定結果 → 要處理的事 → 判斷過程；判定依據（法規條文）最後、字小一號 */
+function resultDetails(r, c){
+  return `${resultFacts(r)}
+    <dl class="r-details">${listBlock("待複核原因", r.reviewReasons)}${listBlock("缺少資料", r.missing)}${listBlock("資料提醒", r.dataWarnings)}
+    ${r.explanation ? `<dt>判定說明</dt><dd>${esc(r.explanation)}</dd>` : ""}
+    ${listBlock("暫估假設", r.assumptions)}${r.possibilities.length > 1 ? listBlock("可能結果", r.possibilities) : ""}
+    ${r.autoTrace && r.autoTrace.length ? listBlock("系統判斷過程", r.autoTrace) : ""}</dl>
+    ${r.basis && r.basis.length ? `<dl class="r-details r-basis">${listBlock("判定依據", r.basis)}</dl>` : ""}
+    <div class="cs-id">品項識別碼 ${esc(c.itemId)}（對應 Excel）</div>`;
+}
+/* v3.5.0：卡片標頭第2行（收合時也看得到）：類別與種類、管制量、存量、倍數 */
+function catShortName(r){ const m = String(r.catName || "").match(/^第[一二三四五六]類/); return m ? m[0] : ""; }
+function gradeShort(g){ let t = String(g || ""), prev; do { prev = t; t = t.replace(/（[^（）]*）/g, ""); } while(t !== prev); t = t.trim(); return t === "—" ? "" : t; }
+function resultWhat(r){
+  const cat = catShortName(r), kind = String(r.kind || "").trim(), g = gradeShort(r.grade);
+  let t = [cat, kind].filter(Boolean).join(" ");
+  if(g && kind.indexOf(g) < 0) t += `（${g}）`;
+  return t || STATUS_LABEL[r.status];
+}
+const sumQty = x => Number(x).toLocaleString("zh-TW", { maximumFractionDigits:3 });
+function resultSumHtml(c, r, blank){
+  if(blank) return `<span class="sum-hint">${c.classMode === "auto" ? "照著 SDS 填好第 2、3、9 項後，這裡會顯示類別、管制量與倍數" : "填好產品名稱、危害圖示與分類後，這裡會顯示判定結果"}</span>`;
+  const st = r.status, parts = [];
+  if(r.gasSummary) parts.push(r.gasSummary);
+  if(st === STATUS.DETERMINED && r.controlQty != null) parts.push(`管制量 ${r.controlQty.toLocaleString()} ${r.unit}`);
+  else if(st === STATUS.PROVISIONAL && r.controlQty != null) parts.push(`暫以管制量 ${r.controlQty.toLocaleString()} ${r.unit} 計`);
+  else if(st === STATUS.REVIEW){ const q = r.controlQty != null ? r.controlQty : r.refQty; if(q != null) parts.push(`參考管制量 ${q.toLocaleString()} ${r.unit}`); }
+  if(r.ratio != null && r.qty && r.qty.value != null) parts.push(`存量 ${sumQty(r.qty.value)} ${r.unit}`);
+  const ratio = st === STATUS.DETERMINED ? `${fmtRatio(r.ratio)} 倍` : st === STATUS.PROVISIONAL ? `暫估 ${fmtRatio(r.ratio)} 倍` : st === STATUS.REVIEW ? "未計入" : "不計入";
+  return `<span class="sum-what">${esc(resultWhat(r))}</span>${parts.map(x => `<span class="sum-q">${esc(x)}</span>`).join("")}<span class="sum-r">${esc(ratio)}</span>`;
+}
+/* v3.5.0：卡片標頭第3行：還缺哪些資料（取代原「待補 N 項」標籤；完整清單也在這一行，畫面放不下時以「…」截斷） */
+function cardNeedHtml(c, todos, blank){
+  if(blank || !todos.req.length) return "";
+  const names = todos.req.map(f => fieldLabel(c, f)).join("、");
+  return `${ICON.edit}<span class="need-what" title="${esc(names)}"><b>還缺 ${todos.req.length} 項：</b>${esc(names)}</span>
+    <button type="button" class="btn-link goto-fix" data-goto="${c.id}">前往補填</button>`;
 }
 function cardMetaHtml(c, r, todos, blank){
   const loc = effectiveLoc(c);
   return `${loc ? `<span class="meta-loc" title="存放地點">${ICON.pin}${esc(loc)}</span>` : ""}
     ${blank ? `<span class="badge st-blank">${ICON.blank}尚未填寫</span>` : statusBadge(r.status)}
-    ${!blank && todos.req.length ? `<span class="badge todo">${ICON.edit}待補 ${todos.req.length} 項</span>` : ""}
     ${!blank && (sdsInfo(c) || {}).a && sdsInfo(c).a.expired ? `<span class="badge sds-old">${ICON.alert}SDS 已滿三年</span>` : ""}`;
 }
+/* v3.5.0：卡片下方第1層：一句結論＋要做的事（待補資料改在標頭「還缺」；空白品項的提示改在標頭） */
 function cardStatusHtml(c, r, todos, blank){
-  if(blank) return `<p class="cs-empty">${c.classMode === "auto" ? "照著 SDS 填好第 2、3、9 項後，這裡會顯示系統判定的類別與管制量。" : "填好產品名稱、危害圖示與分類後，這裡會顯示判定結果。"}</p>
-    <div class="cs-id">品項識別碼 ${esc(c.itemId)}（對應 Excel）</div>`;
-  let h = `<div class="cs-line">${statusBadge(r.status)}<span class="cs-plain">${STATUS_PLAIN[r.status]}</span></div>`;
-  if(todos.req.length){
-    h += `<div class="cs-todo">${ICON.edit}<span class="what"><b>待補資料：</b>${todos.req.map(f => esc(fieldLabel(c, f))).join("、")}</span>
-      <button type="button" class="btn-link goto-fix" data-goto="${c.id}">前往補填</button></div>`;
-  } else if(r.status === STATUS.REVIEW){
+  if(blank) return "";
+  let h = "";
+  if(!todos.req.length && r.status === STATUS.REVIEW){
     const reasons = r.reviewReasons.length ? r.reviewReasons : [r.explanation].filter(Boolean);
-    h += `<div class="cs-review"><b>需要專業判斷</b>${reasons.length ? `<ul>${reasons.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      <span class="cs-handoff">交由消防管理人員複核。</span>仍可匯出，Excel 會標示「待複核」。</div>`;
-  } else if(r.status === STATUS.PROVISIONAL){
+    h += `<div class="cs-review">${reasons.length ? `<p class="cs-reason"><b>需要專業判斷：</b>${esc(reasons[0])}</p>` : `<p><b>需要專業判斷</b></p>`}
+      <p>${reasons.length > 1 ? `另有 ${reasons.length - 1} 項原因，見下方「判定說明與依據」。` : ""}<span class="cs-handoff">交由消防管理人員複核。</span>仍可匯出，Excel 會標示「待複核」。</p></div>`;
+  } else if(!todos.req.length && r.status === STATUS.PROVISIONAL){
     h += `<div class="cs-prov"><b>資料已如實填寫</b>：${esc(r.explanation || "資料不足以唯一判定")}。倍數已計入暫估小計，<span class="cs-handoff">請消防管理人員確認。</span></div>`;
-  } else if(r.explanation){
-    h += `<p class="cs-expl">${esc(r.explanation)}</p>`;
+  } else {
+    h += `<p class="cs-plain">${STATUS_PLAIN[r.status]}</p>`;
+    if(!todos.req.length && r.explanation && (r.status === STATUS.EXCLUDED || r.status === STATUS.OUT)) h += `<p class="cs-expl">${esc(r.explanation)}</p>`;
   }
   if(todos.soft.length){
     h += `<div class="cs-soft"><span>若 SDS 有寫，可再補充：${todos.soft.map(f => esc(fieldLabel(c, f))).join("、")}</span>
@@ -4110,22 +4241,22 @@ function cardStatusHtml(c, r, todos, blank){
   }
   const si = sdsInfo(c);
   if(si && si.a.expired) h += `<div class="cs-sds">${ICON.alert}<span>${esc(sdsExpiredText(si.p, si.a))}</span></div>`;
-  h += resultFacts(r);
-  h += `<details class="cs-more"><summary>判定說明與依據</summary>${resultDetails(r)}</details>
-    <div class="cs-id">品項識別碼 ${esc(c.itemId)}（對應 Excel）</div>`;
+  h += `<details class="cs-more"><summary>判定說明與依據<span class="cs-more-note">判斷過程、暫估假設、法規條文；完整內容也會寫進 Excel</span></summary>${resultDetails(r, c)}</details>`;
   return h;
 }
-function cardClass(c, r, blank){ return `chem-card k-${blank ? "blank" : r.status}${ui.collapsed.has(c.id) ? " is-collapsed" : ""}`; }
+function cardClass(c, r, blank, todos){ return `chem-card k-${blank ? "blank" : r.status}${ui.collapsed.has(c.id) ? " is-collapsed" : ""}${!blank && todos && todos.req.length ? " has-need" : ""}`; }
 function renderCard(c, idx){
   const r = evaluateItem(c), blank = isBlankItem(c), todos = cardTodos(c, r), col = ui.collapsed.has(c.id);
-  return `<article class="${cardClass(c, r, blank)}" data-card-id="${c.id}" data-layout="${esc(autoLayoutKey(c, r))}" aria-labelledby="h-${c.id}">
+  return `<article class="${cardClass(c, r, blank, todos)}" data-card-id="${c.id}" data-layout="${esc(autoLayoutKey(c, r))}" aria-labelledby="h-${c.id}">
     <header class="card-head">
-      <button type="button" class="card-toggle" id="h-${c.id}" data-toggle-id="${c.id}" aria-expanded="${!col}" aria-controls="b-${c.id}">
+      <button type="button" class="card-toggle" id="h-${c.id}" data-toggle-id="${c.id}" aria-expanded="${!col}" aria-controls="b-${c.id}" aria-describedby="s-${c.id}">
         ${ICON.chev}<span class="card-no">第 ${idx + 1} 筆化學品</span><span class="card-name" data-name-for="${c.id}">${esc(String(c.name || "").trim())}</span>
       </button>
       <div class="card-meta" data-meta-for="${c.id}">${cardMetaHtml(c, r, todos, blank)}</div>
       <span class="card-actions"><button type="button" class="copy-btn" data-copy-id="${c.id}" aria-label="複製第 ${idx + 1} 筆化學品"${blank ? " hidden" : ""}>複製</button>
       <button type="button" class="remove-btn" data-remove-id="${c.id}" aria-label="移除第 ${idx + 1} 筆化學品">移除</button></span>
+      <div class="card-sum" id="s-${c.id}" data-sum-for="${c.id}">${resultSumHtml(c, r, blank)}</div>
+      <div class="card-need" data-need-for="${c.id}">${cardNeedHtml(c, todos, blank)}</div>
     </header>
     <div class="card-body" id="b-${c.id}"${col ? " hidden" : ""}>
       ${c.migrated ? `<div class="note note-info">本品項由舊版草稿轉換：新版調整了分級、第四類成分及「不確定」入口的欄位，請重新確認各欄位。</div>` : ""}
@@ -4210,15 +4341,10 @@ function updateFieldMsgs(id, r, todos){
     }
     box.querySelectorAll("input[type=text], select").forEach(ctl => { if(show) ctl.setAttribute("aria-invalid", "true"); else ctl.removeAttribute("aria-invalid"); });
   });
-  card.querySelectorAll("[data-req]").forEach(tag => {
-    const st = fieldState(c, tag.getAttribute("data-req")), ok = st === "ok" || st === "answered";
-    if(tag.classList.contains("is-ok") !== ok){ tag.classList.toggle("is-ok", ok); tag.textContent = ok ? "✓ 已填" : "＊必填"; }
-  });
-  // v3.2：自燃溫度（閃火點100℃以下）、沸點（閃火點低於-20℃）的必填標示隨閃火點變動
+  // v3.2：自燃溫度（閃火點100℃以下）、沸點（閃火點低於-20℃）是否要填隨閃火點變動（v3.5.0：要填時不顯示小標，提示已寫明何時要填；不用填時標「選填」）
   card.querySelectorAll("[data-dyn]").forEach(tag => {
-    const f = tag.getAttribute("data-dyn"), need = dynRequired(c, r, f), st = fieldState(c, f), ok = st === "ok" || st === "answered";
-    const cls = `need dyn ${need ? (ok ? "req is-ok" : "req") : "opt"}`, txt = need ? (ok ? "✓ 已填" : "＊必填") : "選填";
-    if(tag.className !== cls || tag.textContent !== txt){ tag.className = cls; tag.textContent = txt; }
+    const need = dynRequired(c, r, tag.getAttribute("data-dyn"));
+    if(tag.hidden !== need) tag.hidden = need;
   });
 }
 function updateCard(id){
@@ -4226,11 +4352,14 @@ function updateCard(id){
   const card = document.querySelector(`[data-card-id="${id}"]`); if(!card) return;
   const r = evaluateItem(c), blank = isBlankItem(c), todos = cardTodos(c, r);
   if(card.getAttribute("data-layout") !== autoLayoutKey(c, r)) return rerenderCard(id);   // v3.2：需要的欄位變了（例：辨識出金屬粉，要填篩分條件）
-  card.className = cardClass(c, r, blank);
+  card.className = cardClass(c, r, blank, todos);
   (r.compInfo || []).forEach((inf, i) => { const el = card.querySelector(`[data-compres="${id}:${i}"]`); if(el) el.innerHTML = compBadge(inf); });
   { const rw = card.querySelector(`[data-restwater-for="${id}"]`); if(rw){ const h = restWaterHtml(c, r); if(rw._rwHtml === undefined) rw._rwHtml = rw.innerHTML === "" ? "" : null; if(rw._rwHtml !== h){ rw.innerHTML = h; rw._rwHtml = h; } } } // v3.4.2：內容有變才更新（避免螢幕報讀重複播報）
   const nm = card.querySelector(`[data-name-for="${id}"]`); if(nm) nm.textContent = String(c.name || "").trim();
   const meta = card.querySelector(`[data-meta-for="${id}"]`); if(meta) meta.innerHTML = cardMetaHtml(c, r, todos, blank);
+  [[`[data-sum-for="${id}"]`, resultSumHtml(c, r, blank)], [`[data-need-for="${id}"]`, cardNeedHtml(c, todos, blank)]].forEach(([q, h]) => {   // v3.5.0：標頭的結果與「還缺」；內容有變才更新
+    const el = card.querySelector(q); if(el && el._h !== h){ el.innerHTML = h; el._h = h; }
+  });
   const cp = card.querySelector(`[data-copy-id="${id}"]`); if(cp) cp.hidden = blank;   // 空白品項沒有東西可複製
   schedulePin();
   const st = card.querySelector(`[data-result-for="${id}"]`);
@@ -4283,6 +4412,14 @@ function rerenderCard(id){
   updateParseHints(id); updateFieldMsgs(id); updateListTools(); updateSummary();
   restoreFocus(fs);
 }
+/* v3.5.0：一次只開一筆：展開這一筆時，其他品項自動收合；被點的這一筆留在原來的位置（「全部展開」不受影響） */
+function expandOnly(id){
+  const card = document.querySelector(`[data-card-id="${id}"]`), top0 = card ? card.getBoundingClientRect().top : 0;
+  chemicals.forEach(x => { if(x.id !== id && !ui.collapsed.has(x.id)) setCollapsed(x.id, true); });
+  if(ui.collapsed.has(id)) setCollapsed(id, false);
+  if(card){ const dy = card.getBoundingClientRect().top - top0; if(Math.abs(dy) > 1) window.scrollBy(0, dy); }
+}
+function toggleCard(id){ if(ui.collapsed.has(id)) expandOnly(id); else setCollapsed(id, true); }
 function setCollapsed(id, on){
   if(on) ui.collapsed.add(id); else ui.collapsed.delete(id);
   const card = document.querySelector(`[data-card-id="${id}"]`); if(!card) return;
@@ -4329,7 +4466,7 @@ function scrollToEl(el, block){
 function goToFix(id, soft){
   const c = chemicals.find(x => x.id === id); if(!c) return;
   ui.reveal.add(id);
-  if(ui.collapsed.has(id)) setCollapsed(id, false);
+  expandOnly(id);   // v3.5.0：其他品項收合
   rerenderCard(id);
   const t = cardTodos(c, evaluateItem(c));
   const want = soft ? t.soft : t.req;
@@ -4345,7 +4482,7 @@ function goToFix(id, soft){
   }
 }
 function goToCard(id){
-  if(ui.collapsed.has(id)) setCollapsed(id, false);
+  expandOnly(id);   // v3.5.0：其他品項收合
   const card = document.querySelector(`[data-card-id="${id}"]`); if(!card) return;
   scrollToEl(card, "start");
   const tg = card.querySelector("[data-toggle-id]"); if(tg) tg.focus({ preventScroll:true });
@@ -4399,8 +4536,7 @@ function updateHeaderMsgs(){
   set("dept", getDept() ? "" : sel.value === DEPT_OTHER ? "請輸入組別名稱" : "請選擇組別");
   set("filler", getFiller() ? "" : "請填寫填寫人姓名");
   set("qtyBasis", currentQtyBasis() ? "" : "請選擇數量填報基準");
-  const tag = (f, ok) => { const t = document.querySelector(`[data-hreq="${f}"]`); if(t && t.classList.contains("is-ok") !== ok){ t.classList.toggle("is-ok", ok); t.textContent = ok ? "✓ 已填" : "＊必填"; } };
-  tag("dept", !!getDept()); tag("filler", !!getFiller()); tag("qtyBasis", !!currentQtyBasis());
+  // v3.5.0：「必填／已填」小標已拿掉，只標「選填」
   const lg = document.getElementById("deptLegacy");
   if(lg){
     const show = !!ui.deptLegacy && sel.value === DEPT_OTHER && (document.getElementById("deptOther").value || "").trim() === ui.deptLegacy;
@@ -4443,25 +4579,25 @@ function updateSummary(){
     return;
   }
   const z = zoneOf(s.confirmed), zc = zoneOf(s.combined);
-  // 結論：有暫估或待複核時，不論已確認小計多少，都標示「總倍數尚未完成確認」
-  let verdict;
-  const zoneLine = z === "ok" ? (s.unresolved ? `已確認部分${ZONE_TEXT.ok}` : `全部品項已完成判定，${ZONE_TEXT.ok}`) : `已確認小計${ZONE_TEXT[z]}`;
-  if(z === "limit") verdict = ["v-limit", ICON.alert, "已確認小計已達內部管制基準", zoneLine];
-  else if(s.unresolved) verdict = ["v-incomplete", ICON.alert, "總倍數尚未完成確認", `保守暫估 ${s.counts.provisional} 件、待複核 ${s.counts.review} 件，需消防管理人員確認。${zoneLine}。`];
-  else if(z !== "ok") verdict = ["v-warn", ICON.alert, "已達內部預警值", zoneLine];
-  else verdict = ["v-done", ICON.info, "全部品項已完成判定", `已確認小計${ZONE_TEXT.ok}。`];
+  // v3.5.0：先講一句話：合計（含保守暫估，從嚴）與內部預警值／管制基準比較；有暫估或待複核時標示「總倍數尚未完成確認」；待複核未計入的警語一定保留
+  const ZONE_SHORT = { ok:"低於內部預警值 0.6", yellow:"已達內部預警值 0.6", orange:"已達內部預警值 0.8", danger:"已達內部預警值 0.9", limit:"已達內部管制基準 1.0" };
+  const tone = zc === "limit" ? "v-limit" : zc !== "ok" ? "v-warn" : s.unresolved ? "v-incomplete" : "v-done";
+  const scopeNote = [s.counts.provisional ? "含保守暫估" : "", s.counts.review ? "未含待複核" : ""].filter(Boolean).join("、");
+  const subs = [];
+  if(z === "limit") subs.push(["strong", "已確認品項已達內部管制基準，請立即通知消防管理人員確認場所適用規定並處置。"]);
+  else if(zc === "limit") subs.push(["strong", `已確認品項 ${fmtRatio(s.confirmed)} 倍，加上保守暫估後已達內部管制基準，請消防管理人員優先確認暫估品項。`]);
+  else if(zc !== "ok") subs.push(["", z === zc ? "建議規劃減量或預先聯繫消防管理人員。" : `已確認品項 ${fmtRatio(s.confirmed)} 倍，加上保守暫估後${ZONE_SHORT[zc]}；建議規劃減量或預先聯繫消防管理人員。`]);
+  if(s.counts.review) subs.push(["strong", `另有 ${s.counts.review} 筆待複核未計入，實際倍數可能更高。`]);
+  if(s.unresolved) subs.push(["", `${s.counts.provisional ? `其中 ${s.counts.provisional} 筆是保守暫估（${fmtRatio(s.provisional)} 倍）；` : ""}總倍數尚未完成確認，請消防管理人員${s.counts.review ? "優先" : ""}確認。`]);
+  else subs.push(["", "全部品項已完成判定。"]);
+  if(locs.length > 1) subs.push(["muted", `清單含 ${locs.length} 個存放地點：本合計不直接等同任一場所的法定倍數，場所界定請由消防管理人員確認（見「存放地點別小計」）。`]);
   const cw = Math.min(s.confirmed, 1) * 100, pw = Math.max(0, Math.min(s.combined, 1) * 100 - cw);
   const ticks = WARN_LEVELS.map(w => `<span class="meter-tick" style="left:${w * 100}%"></span>`).join("");
   const counts = [["determined","已完成判定"],["provisional","保守暫估"],["review","待複核"],["excluded","已確認排除"],["outofscope","不在本系統適用範圍"]]
     .map(([k, l]) => `<span class="cnt">${ICON[k]}${l}<b>${s.counts[k]}</b></span>`).join("")
     + (s.gas.items ? `<span class="cnt">其中高壓氣體鋼瓶（另列清冊，不計入倍數）<b>${s.gas.items}項／${s.gas.cylinders}支</b></span>` : "");
 
-  const notes = [];
-  if(z === "limit") notes.push(`<div class="notice n-red">已確認品項倍數小計已達內部管制基準（1.0倍）。請立即通知消防管理人員確認場所適用規定並處置。（1.0倍為本中心依場所限制訂定之內部控管目標；各場所之法定限制由消防管理人員依場所條件認定）</div>`);
-  else if(z !== "ok") notes.push(`<div class="notice n-amber">已確認小計${ZONE_TEXT[z]}（內部預警值），建議規劃減量或預先聯繫消防管理人員。</div>`);
-  if(s.counts.provisional && zc !== z) notes.push(`<div class="notice n-amber">若保守暫估品項如實計入，合計為 ${fmtRatio(s.combined)} 倍，${ZONE_TEXT[zc]}。</div>`);
-  if(s.counts.review) notes.push(`<div class="notice n-amber">${s.counts.review} 件待複核品項未計入任何小計，實際倍數可能更高，請優先請消防管理人員確認。</div>`);
-  if(locs.length > 1) notes.push(`<div class="notice n-info">清單含 ${locs.length} 個存放地點。法規管制倍數以同一場所計算，本合計不直接等同任一場所之法定倍數，場所界定請由消防管理人員確認（請參考存放地點別小計）。</div>`);
+  const notes = [];   // v3.5.0：達預警值／管制基準、暫估、待複核、多個存放地點的提醒改寫在最上面那一段
   // v2.2：液化石油氣串接使用量（同一存放地點合計）
   s.gas.byLoc.forEach((GL, loc) => {
     if(GL.lpgKg > LPG_CONNECT_MAX) notes.push(`<div class="notice n-red">存放地點「${esc(loc)}」液化石油氣串接使用量合計 ${qtyNum(GL.lpgKg)} 公斤，超過第73-1條上限1,000公斤，請立即洽消防管理人員。</div>`);
@@ -4479,10 +4615,13 @@ function updateSummary(){
   const locRows = locs.map(l => { const L = s.byLoc.get(l);
     return `<tr><td>${esc(l)}</td><td class="num">${fmtRatio(L.confirmed)}</td><td class="num">${fmtRatio(L.provisional)}</td><td class="num">${L.unresolved}</td></tr>`; }).join("");
   const sec = id => { const el = document.getElementById(id); return el ? el.open : null; };
-  const openItems = sec("secItems") !== false, openLoc = !!sec("secLoc"), openLegend = !!sec("secLegend"), openCalc = !!sec("secCalc");
+  const openItems = sec("secItems") !== false, openLoc = !!sec("secLoc"), openLegend = !!sec("secLegend"), openCalc = !!sec("secCalc"), openTotals = !!sec("secTotals");
 
   body.innerHTML = `
-    <div class="sum-verdict ${verdict[0]}" role="status">${verdict[1]}<div><b>${verdict[2]}</b>${esc(verdict[3])}</div></div>
+    <div class="sum-lead ${tone}" role="status">
+      <p class="sum-big">合計<b class="sum-num">${fmtRatio(s.combined)}</b>倍${scopeNote ? `（${scopeNote}）` : ""}，<span class="sum-zone">${ZONE_SHORT[zc]}</span></p>
+      ${subs.map(([k, t]) => `<p class="sum-sub${k ? " " + k : ""}">${esc(t)}</p>`).join("")}
+    </div>
     <div class="meter">
       <div class="meter-track" role="img" aria-label="已確認 ${fmtRatio(s.confirmed)} 倍，加上暫估 ${fmtRatio(s.combined)} 倍；內部管制基準 1.0 倍">
         <div class="meter-fill" style="width:${cw}%;background:${ZONE_COLOR[z]};"></div><div class="meter-prov" style="left:${cw}%;width:${pw}%;"></div>${ticks}
@@ -4490,13 +4629,14 @@ function updateSummary(){
       <div class="meter-scale"><span style="left:0">0</span><span style="left:60%">0.6</span><span style="left:80%">0.8</span><span class="s09" style="left:90%">0.9</span><span style="left:100%">1.0</span></div>
       <div class="meter-key"><span><i class="swatch solid"></i>已確認</span><span><i class="swatch hatch"></i>保守暫估</span><span><i class="swatch base"></i>1.0 倍為內部管制基準（非法規門檻）</span></div>
     </div>
-    <dl class="totals">
-      <div class="t-row t-confirmed"><dt><i class="swatch solid"></i>已確認品項倍數小計</dt><dd>${fmtRatio(s.confirmed)}<small>×</small></dd></div>
-      <div class="t-row"><dt><i class="swatch hatch"></i>保守暫估品項倍數小計</dt><dd>${fmtRatio(s.provisional)}<small>×</small></dd></div>
-      <div class="t-row"><dt><i class="swatch both"></i>已確認＋暫估（保守參考值）</dt><dd>${fmtRatio(s.combined)}<small>×</small></dd></div>
-    </dl>
-    <div class="counts">${counts}</div>
     <div class="notices">${notes.join("")}</div>
+    <details class="sum-sec" id="secTotals"${openTotals ? " open" : ""}><summary>看明細<span class="sec-count">各小計、各狀態件數</span></summary>
+      <dl class="totals">
+        <div class="t-row t-confirmed"><dt><i class="swatch solid"></i>已確認品項倍數小計</dt><dd>${fmtRatio(s.confirmed)}<small>×</small></dd></div>
+        <div class="t-row"><dt><i class="swatch hatch"></i>保守暫估品項倍數小計</dt><dd>${fmtRatio(s.provisional)}<small>×</small></dd></div>
+        <div class="t-row"><dt><i class="swatch both"></i>已確認＋暫估（保守參考值）</dt><dd>${fmtRatio(s.combined)}<small>×</small></dd></div>
+      </dl>
+      <div class="counts">${counts}</div></details>
     <details class="sum-sec" id="secItems"${openItems ? " open" : ""}><summary>各品項判定明細<span class="sec-count">${items.length} 項</span></summary>
       <div class="table-scroll"><table class="sum-table"><thead><tr><th>品名</th><th>判定狀態</th><th class="num">倍數</th><th>計入</th></tr></thead><tbody>${itemRows}</tbody></table></div></details>
     <details class="sum-sec" id="secLoc"${openLoc ? " open" : ""}><summary>存放地點別小計<span class="sec-count">${locs.length} 處</span></summary>
@@ -4845,7 +4985,7 @@ function applyDraftState(state){
   idCounter = chemicals.reduce((m, c) => Math.max(m, c.id || 0), 0);
   // 介面狀態重設：兩筆以上先全部收合，標頭仍可看到品名、存放地點與判定狀態
   ui.collapsed = new Set(chemicals.length > 1 ? chemicals.map(c => c.id) : []);
-  ui.touched.clear(); ui.reveal.clear(); ui.revealAll = false; ui.headerTouched.clear(); ui.prefilled.clear();
+  ui.touched.clear(); ui.reveal.clear(); ui.revealAll = false; ui.headerTouched.clear(); ui.prefilled.clear(); ui.helpOpen.clear();
   ui.dirty = false; ui.saveError = ""; ui.savedAt = null; ui.autosaveReady = true; ui.navIdx = -1;
   ui.loadedAt = state.savedAt ? new Date(state.savedAt) : null;
   if(ui.loadedAt && isNaN(ui.loadedAt)) ui.loadedAt = null;
@@ -4932,7 +5072,11 @@ function checkForDraftOnLoad(){
     const rm = e.target.closest("[data-remove-id]");
     if(rm){ removeChemical(parseInt(rm.getAttribute("data-remove-id"), 10)); return; }
     const tg = e.target.closest("[data-toggle-id]");
-    if(tg){ const id = parseInt(tg.getAttribute("data-toggle-id"), 10); setCollapsed(id, !ui.collapsed.has(id)); return; }
+    if(tg){ toggleCard(parseInt(tg.getAttribute("data-toggle-id"), 10)); return; }   // v3.5.0：展開時其他品項收合
+    const sg = e.target.closest("[data-sum-for]");
+    if(sg){ toggleCard(parseInt(sg.getAttribute("data-sum-for"), 10)); return; }      // v3.5.0：點標頭的結果那一行也能展開／收合
+    const hp = e.target.closest("[data-help]");
+    if(hp){ toggleHelp(parseInt(hp.getAttribute("data-id"), 10), hp.getAttribute("data-help"), hp); return; }   // v3.5.0：「怎麼填？」
     const gf = e.target.closest("[data-goto]");
     if(gf){ goToFix(parseInt(gf.getAttribute("data-goto"), 10), gf.hasAttribute("data-soft")); return; }
     const sm = e.target.closest("[data-setmode]");
