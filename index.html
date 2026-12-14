@@ -1282,7 +1282,7 @@ footer.disclaimer{border-radius:1.5rem 1.5rem 0 0;}
         <p>研發中心用：分類判定與管制倍數試算</p>
       </div>
     </a>
-    <p class="mast-meta"><span class="internal">內部使用</span><span class="ver" id="verTag">v3.9.10</span></p>
+    <p class="mast-meta"><span class="internal">內部使用</span><span class="ver" id="verTag">v3.9.12</span></p>
   </div>
 </header>
 
@@ -1321,8 +1321,7 @@ footer.disclaimer{border-radius:1.5rem 1.5rem 0 0;}
     <div class="basic-grid">
       <div class="hf" data-hf="dept">
         <div class="f-label"><label for="deptInput">組別</label></div>
-        <select id="deptInput" aria-required="true" aria-describedby="hm-dept"><option value="">請選擇...</option></select>
-        <input type="text" id="deptOther" enterkeyhint="next" placeholder="請輸入組別名稱" aria-label="組別名稱" aria-describedby="hm-dept" style="display:none;">
+        <input type="text" id="deptInput" enterkeyhint="next" autocomplete="off" aria-required="true" aria-describedby="hm-dept">   <!-- v3.9.11：改成自己輸入，空白不放提示文字 -->
         <div class="field-msg" id="hm-dept" aria-live="polite"></div>
         <div class="hint-warn" id="deptLegacy" aria-live="polite"></div>
       </div>
@@ -1741,10 +1740,24 @@ v3.9.10（2026/12/12，自v3.9.9修改；v3.9.9未上線，線上是v3.8.1）：
    審核由消防管理人員看匯出的 Excel 就好，不在系統上審核。
 1. 拿掉審核模式：總覽的「審核（消防管理人員用）」區塊、開始／結束審核、上方審核提示、每筆的審核標記、修改畫面的「這一筆確認無誤」、Excel「審核紀錄」分頁都拿掉
 2. 草稿不再存 review；v3.9.9 存的草稿或草稿檔裡如果有審核紀錄，讀的時候直接略過，不會出錯
-3. 填寫時間紀錄照舊（預設開啟、可以關掉、Excel「填寫時間」分頁有記錄才有）；判定規則、Excel 原有 5 個分頁都沒有改 */
-const SYSTEM_VERSION = "3.9.10";   // v3.9.10
+3. 填寫時間紀錄照舊（預設開啟、可以關掉、Excel「填寫時間」分頁有記錄才有）；判定規則、Excel 原有 5 個分頁都沒有改
+v3.9.11（2026/12/14，自v3.9.10修改；v3.9.10未上線，線上是v3.8.1）：依 2026/12/14 教授角度審查意見，使用者要求修正第3～5項；系統維持公司內部使用（不對外開放）
+1. 組別、存放地點改成自己輸入：拿掉下拉選單和「其他」，輸入格空白、不放提示文字。舊草稿的組別照原文字帶入；
+   舊草稿存放地點是「其他＋手動輸入」的，讀進來時改成手動輸入的文字。新增一筆時照舊沿用上一筆的存放地點（可修改）
+2. 規則版本出處更正：原本寫「行政院公報第031卷第125期 2025/07/07」，和全國法規資料庫對不起來；改寫法規最新修正日期（民國113年7月16日）與查核日期
+3. Excel「一覽表」標出暫估和待複核：保守暫估那一列淡黃底、倍數後面加「※」（仍是數字、仍計入 Total）；待複核那一列淡灰底、倍數欄寫「未計入（待複核）」；
+   Total 下面加說明列（有暫估或待複核時才加），寫出各幾筆，列印範圍包含說明列
+4. 判定規則、五種判定狀態、倍數計算、SDS 讀取規則、其他 4 個分頁都沒有改
+v3.9.12（2026/12/14，自v3.9.11修改；未上線，線上是v3.8.1）：使用者決定關掉「過氧化氫未達35%不屬公共危險物品」的自動排除
+1. LOCAL_RULINGS.h2o2.enabled 改成 false：2026/12/14 查證，附表一、《公共危險物品試驗方法及判定基準》、經濟部工廠危險物品資料都沒有35%門檻，
+   說明會簡報的紅字是講者自己加的，電話確認也沒有書面。附表一第六類列「過氧化氫」本身沒有濃度條件
+2. 過氧化氫濃度未達35%（或可能未達）時，不再列「已確認排除」，改列「保守暫估」：依附表一以第六類300公斤計算、計入 Total，
+   並寫明排除須依危辦法第12條提報轄區消防局（試驗報告或原廠SDS）；濃度35%以上、或沒填濃度，照舊以300公斤判定
+3. 濃度欄的提示文字改寫（不再寫「依轄區消防局確認不屬之」）
+4. 取得轄區消防局書面回函後，可把 enabled 改回 true 並補登 docRef（日期、文號）；其他判定規則、SDS 讀取、Excel 格式都沒有改 */
+const SYSTEM_VERSION = "3.9.12";   // v3.9.12
 { const vt = document.getElementById("verTag"); if(vt) vt.textContent = `v${SYSTEM_VERSION}`; } // v3.4.1：畫面右上角版本標示自動跟隨系統版本
-const RULE_VERSION = "R2026.09｜附表一（以行政院公報第031卷第125期 2025/07/07 刊載版本及使用者提供之附表一PDF交叉查核）；查核日期 2026/09/23";
+const RULE_VERSION = "R2026.12｜附表一（依全國法規資料庫《公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法》第3條附表一，該辦法最新修正日期為民國113年7月16日；並與使用者提供之附表一PDF交叉查核）；查核日期 2026/12/14";   // v3.9.11：原本引用的公報期別與全國法規資料庫對不起來，改寫法規最新修正日期
 const DRAFT_KEY = "sdsToolDraft_v1";   // 沿用舊鍵名，以便讀取舊草稿
 const DRAFT_SCHEMA = 3;              // v3.2：新增系統自動判定欄位
 const INTERNAL_LIMIT = 1;              // 1 倍＝管制量（同一場所合計大於 1 倍即達管制量，附表一備註二）；v3.9.8 以前稱「內部管制基準」
@@ -1774,9 +1787,10 @@ const ART12 = "危辦法第12條：無法依附表一判定類別或分級者，
    ========================================================= */
 const LOCAL_RULINGS = {
   h2o2: {
-    enabled: true, threshold: 35, inclusive: false,
+    enabled: false, threshold: 35, inclusive: false,   // v3.9.12：使用者決定關掉；查無官方書面依據，取得轄區消防局書面回函後才可改回 true
 docRef: "", // v3.3：取得書面回函後填入日期與文號（例："2026/12/20 ○○消防局○字第○○○號函"），填入後不再顯示補登提醒
-    basis: "本中心洽詢轄區消防局（電話確認）：過氧化氫35%以下不屬公共危險物品；另危險物品說明會簡報記載「濃度<35%的雙氧水不屬於消防公共危險物品」（建議取得書面回覆並補登日期、承辦人）",
+    basis: "本中心曾以電話洽詢轄區消防局，口頭表示過氧化氫35%以下不屬公共危險物品；危險物品說明會簡報另有紅字補充「濃度<35%的雙氧水不屬於消防公共危險物品」。惟2026/12/14查證，附表一、《公共危險物品試驗方法及判定基準》及經濟部工廠危險物品資料均未訂35%門檻，且無書面回函",
+    caution: "要排除須依危辦法第12條，以試驗報告或原廠SDS提報轄區消防局判定，並取得書面回函",
     boundaryNote: "濃度恰為35%：電話確認為「35%以下」不屬之，說明會簡報為「<35%」不屬之，兩者對35%之認定不一致，暫依附表一以300公斤計算，請取得書面確認",
     note: "《公共危險物品試驗方法及判定基準》未訂過氧化氫濃度門檻（氧化性液體以與90%硝酸水溶液比較之燃燒試驗判定）"
   },
@@ -1839,21 +1853,10 @@ function normalizeDept(v){
     return key === name || key === code || key === name + code || key === code + name;
   }) || "";
 }
-function toggleDeptOther(){
-  document.getElementById("deptOther").style.display = document.getElementById("deptInput").value === DEPT_OTHER ? "" : "none";
-}
-function getDept(){
-  const v = document.getElementById("deptInput").value;
-  return v === DEPT_OTHER ? (document.getElementById("deptOther").value || "").trim() : v;
-}
-function setDept(v){
-  const sel = document.getElementById("deptInput"), other = document.getElementById("deptOther");
-  const raw = String(v || "").trim(), norm = normalizeDept(raw);
-  if(!raw){ sel.value = ""; other.value = ""; }
-  else if(norm){ sel.value = norm; other.value = ""; }
-  else { sel.value = DEPT_OTHER; other.value = raw; }
-  toggleDeptOther();
-}
+/* v3.9.11：組別改成自己輸入（拿掉下拉選單與「其他」）；舊草稿的組別照原文字帶入。上面的 DEPT_OPTIONS、normalizeDept 已不用，留著給舊測試對照 */
+function toggleDeptOther(){}
+function getDept(){ return (document.getElementById("deptInput").value || "").trim(); }
+function setDept(v){ document.getElementById("deptInput").value = String(v || "").trim(); }
 function getFiller(){ return (document.getElementById("fillerName").value || "").trim(); }
 function safeFileName(v){ return String(v).replace(/[\\/:*?"<>|]/g, "_"); }
 
@@ -4137,6 +4140,8 @@ r.missing = uniq(r.missing); r.assumptions = uniq(r.assumptions);
 }
 
 function effectiveLoc(c){ return c.location === "other" ? (String(c.locationOther || "").trim() || "其他（未填名稱）") : (c.location || ""); }
+/* v3.9.11：存放地點的文字（舊資料「其他＋手動輸入」取手動輸入的文字；沒填就是空字串） */
+function locText(c){ return !c ? "" : c.location === "other" ? String(c.locationOther || "").trim() : String(c.location || "").trim(); }
 function isBlankItem(c){
   return !String(c.name||"").trim() && !c.category && !String(c.casNo||"").trim() && !String(c.unNo||"").trim()
     && !String(c.quantity||"").trim() && !(c.ghsNone || c.ghsOxid || c.ghsExplos || c.ghsFlamme)
@@ -4753,9 +4758,9 @@ async function importSdsFile(id, file){
 function addChemical(){
   const c = newChemical();
   const prev = chemicals[chemicals.length - 1];
-  if(prev && prev.location){
-    c.location = prev.location;
-    if(prev.location === "other") c.locationOther = prev.locationOther || "";
+  const prevLoc = locText(prev);   // v3.9.11：存放地點自己輸入；舊資料的「其他＋手動輸入」取手動輸入的文字
+  if(prevLoc){
+    c.location = prevLoc;
     ui.prefilled.add(c.id);
   }
   const base = computeSummary(evaluatedItems()).combined;   // v3.6.0：按 OK 後顯示「合計 X → Y 倍」用
@@ -4830,7 +4835,7 @@ function copyFromPrevious(id){
   const idx = chemicals.findIndex(c => c.id === id); if(idx < 1) return false;
   const cur = chemicals[idx], prev = chemicals[idx - 1];
   if(!isBlankItem(cur) && !window.confirm(`這一筆已經有資料。確定要用第 ${idx} 筆${String(prev.name || "").trim() ? `「${String(prev.name).trim()}」` : ""}的資料取代嗎？\n（存放地點保留，存量會清空）`)) return false;
-  const keep = { id:cur.id, itemId:cur.itemId, location:cur.location || prev.location || "", locationOther:cur.location ? (cur.locationOther || "") : (prev.locationOther || ""), quantity:"" };
+  const keep = { id:cur.id, itemId:cur.itemId, location:locText(cur) || locText(prev), locationOther:"", quantity:"" };   // v3.9.11
   const copy = Object.assign(JSON.parse(JSON.stringify(prev)), keep);
   delete copy.migrated;
   chemicals[idx] = copy;
@@ -4932,9 +4937,7 @@ function ghsBlock(c){
 function identityFields(c){
   return `<div class="field-grid">
     ${textField(c, "name", "產品名稱", { required:true, sds:"第 1 項", placeholder:"例：亞硝酸鈉", span2:true })}
-    ${selectField(c, "location", "存放地點", [["","請選擇..."], ...[...LOCATION_OPTIONS].sort(locCompare).map(l => [l,l]), ["other","其他（需手動輸入）"]],
-      ui.prefilled.has(c.id) ? { tip:"沿用上一筆，可修改" } : {})}
-    ${c.location === "other" ? textField(c, "locationOther", "存放地點（手動輸入）", { placeholder:"例：E03實驗室" }) : ""}
+    ${textField(c, "location", "存放地點", ui.prefilled.has(c.id) ? { tip:"沿用上一筆，可修改" } : {})}
   </div>`;
 }
 function classifyFields(c){
@@ -5164,7 +5167,7 @@ function categoryFields(c){
       return wrap(gasFields(c));
     case "oxidizing_liquid":
       return wrap(`<div class="field-grid">
-        ${measureField(c, "concentration", "濃度（重量%）", { optional:true, recommend:c.subtype === "hydrogen_peroxide" ? RECOMMEND_TEXT : "", sds:"第 3 項", tip:c.subtype === "hydrogen_peroxide" ? "過氧化氫未達35%依轄區消防局確認不屬之（恰為35%待確認），請務必填寫" : "成分濃度", noneBtn:true, type:"percent", placeholder:"例：35" })}
+        ${measureField(c, "concentration", "濃度（重量%）", { optional:true, recommend:c.subtype === "hydrogen_peroxide" ? RECOMMEND_TEXT : "", sds:"第 3 項", tip:c.subtype === "hydrogen_peroxide" ? "附表一的過氧化氫沒有濃度門檻；未達35%者系統先以300公斤保守暫估，要排除須提報轄區消防局" : "成分濃度", noneBtn:true, type:"percent", placeholder:"例：35" })}
         ${qtyField(c, "kg")}</div>`);
     case "unsure":
       return wrap(unsureFields(c));
@@ -5176,7 +5179,7 @@ function categoryFields(c){
 /* =========================================================
    7-A. v3.2 系統自動判定的欄位（依 SDS 項次排列：第1項 → 第2項 → 第3項 → 第9項 → 第14項 → 製表日期 → 存量）
    ========================================================= */
-const STRUCTURAL = ["category","subtype","location","ghsExplos","ghsFlamme","ghsOxid","ghsNone","physicalState","composition",
+const STRUCTURAL = ["category","subtype","ghsExplos","ghsFlamme","ghsOxid","ghsNone","physicalState","composition",
   "classMode","substanceType","hzNone","hzUnknown"];
 function isStructural(f){ return STRUCTURAL.includes(f) || /__on$/.test(f); }
 const MIX_PCT_HINT = "例：30～60、>99、<1";
@@ -5397,7 +5400,7 @@ const SEG_ICON = {
   qty:SVG('<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/>')
 };
 const SEG_DEFS = [
-  { key:"name",  title:"品名",     sds:"第 1 項",  note:"照抄產品名稱，選存放地點", fields:["name","location","locationOther"] },
+  { key:"name",  title:"品名",     sds:"第 1 項",  note:"照抄產品名稱，填存放地點", fields:["name","location","locationOther"] },
   { key:"hz",    title:"危害分類", sds:"第 2 項",  note:"照抄有出現的物理性危害和級別", fields:["hz"] },
   { key:"ghs",   title:"危害圖示", sds:"第 2 項",  note:"第 2 項有出現哪些圖示", fields:["ghs"] },
   { key:"comp",  title:"組成",     sds:"第 3 項",  note:"照抄第 3 項的成分表", fields:["substanceType","components"] },
@@ -6375,7 +6378,7 @@ function renderTopLine(){
   const basis = QTY_BASIS_LABEL[currentQtyBasis()];
   const dept = getDept(), filler = getFiller();
   const part = (t, miss) => `<span class="tl-part${miss ? " tl-miss" : ""}">${esc(t)}</span>`;
-  el.innerHTML = `<div class="tl-inner"><div class="tl-parts">${part(site)}${basis && currentQtyBasis() !== "current" ? part(`數量基準：${basis}`) : ""}${part(dept || "組別未選", !dept)}${part(`填寫人：${filler || "未填"}`, !filler)}</div>
+  el.innerHTML = `<div class="tl-inner"><div class="tl-parts">${part(site)}${basis && currentQtyBasis() !== "current" ? part(`數量基準：${basis}`) : ""}${part(dept || "組別未填", !dept)}${part(`填寫人：${filler || "未填"}`, !filler)}</div>
     <button type="button" class="btn-link tl-edit" id="editBasicBtn" aria-controls="basicPanel" aria-expanded="${isBasicOpen()}">${ICON.edit}<span class="tl-edit-long">修改本次填報資料</span><span class="tl-edit-short">修改</span></button></div>`;
 }
 function isBasicOpen(){ return ui.basicOpen === null ? !headerComplete() : ui.basicOpen; }
@@ -6463,14 +6466,13 @@ function updateHeaderMsgs(){
     if(box) box.classList.toggle("has-issue", on);
     if(msg) msg.innerHTML = on ? `${ICON.alert}<span>${esc(text)}</span>` : "";
   };
-  const sel = document.getElementById("deptInput");
-  set("dept", getDept() ? "" : sel.value === DEPT_OTHER ? "請輸入組別名稱" : "請選擇組別");
+  set("dept", getDept() ? "" : "請輸入組別");   // v3.9.11
   set("filler", getFiller() ? "" : "請填寫填寫人姓名");
   set("qtyBasis", currentQtyBasis() ? "" : "請選擇數量填報基準");
   // v3.5.0：「必填／已填」小標已拿掉，只標「選填」
   const lg = document.getElementById("deptLegacy");
   if(lg){
-    const show = !!ui.deptLegacy && sel.value === DEPT_OTHER && (document.getElementById("deptOther").value || "").trim() === ui.deptLegacy;
+    const show = false;   // v3.9.11：組別改成自己輸入，不再有「不在清單」的提醒
     lg.innerHTML = show ? `${ICON.alert}<span>舊草稿的組別「${esc(ui.deptLegacy)}」不在新的清單，請改選新的組別</span>` : "";
   }
 }
@@ -6687,18 +6689,29 @@ function buildOverviewSheet(items, meta, s){
     aoa.push(["", meta.dept, effectiveLoc(c), r.catName && r.catName !== "—" ? r.catName : "", [kg.kind, overviewCas(c)].filter(Boolean).join("  "),
       `${String(c.name || "").trim()}/${String(c.unNo || "").trim() || "-"}`, kg.grade,
       r.controlQty != null ? r.controlQty : "", r.qty.value != null ? r.qty.value : String(c.quantity || "").trim(), // 換算不了時照填寫原文（原文已含單位）
-      counted ? (r.unit || "") : r.qty.value != null ? (r.qty.unit || "") : "", counted ? clean(r.ratio) : ""]); // v3.7.1：不再有備註欄（判定狀態在「明細」的盤點表）
+      counted ? (r.unit || "") : r.qty.value != null ? (r.qty.unit || "") : "",
+      counted ? clean(r.ratio) : r.status === STATUS.REVIEW ? "未計入（待複核）" : ""]); // v3.7.1：不再有備註欄；v3.9.11：待複核的倍數欄寫「未計入（待複核）」
   });
+  const marks = list.map(({ r }) => r.status);   // v3.9.11：每一列的判定狀態（上色、加 ※ 用）
   if(!list.length) aoa.push(["", meta.dept, "", "（本次沒有公共危險物品品項）"]);
   const last = aoa.length - 1;
   while(aoa[last].length < 11) aoa[last].push("");
   aoa[last][11] = s.combined;                                   // 組別小計：放在最後一列右邊（同人工表）
   aoa.push(["", "", "", "", "", "", "", "", "", "", "Total", s.combined]); // v3.7.1：照人工表，只有「Total」與數字
+  // v3.9.11：Total 下面的說明列（有保守暫估或待複核時才加）：審核只看 Excel 時，也看得出哪些是暫估、哪些沒算進 Total
+  const nProv = marks.filter(x => x === STATUS.PROVISIONAL).length, nRev = marks.filter(x => x === STATUS.REVIEW).length;
+  const notes = [];
+  if(nProv) notes.push(`※（淡黃底）＝保守暫估，共 ${nProv} 筆：還有資料要確認，系統先用較嚴的管制量估算，已計入 Total。`);
+  if(nRev) notes.push(`淡灰底＝待複核，共 ${nRev} 筆：目前還不能判定，沒有計入 Total，實際倍數可能更高。`);
+  const noteStart = aoa.length;
+  notes.forEach(t => aoa.push(["", t]));
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   ws["!merges"] = [{ s:{ r:0, c:2 }, e:{ r:0, c:10 } }];        // 標題 C1～K1（同人工表）
+  notes.forEach((t, i) => ws["!merges"].push({ s:{ r:noteStart + i, c:1 }, e:{ r:noteStart + i, c:10 } }));   // v3.9.11：說明列 B～K 合併
   ws["!cols"] = OVERVIEW_COLS.map(w => ({ wch:w }));             // v3.7.3：照原檔 PDF 的欄寬比例（文字自動換行）
   styleOverviewSheet(ws, aoa, last);
-  ws["!printLastRow"] = last + 1;                                // 列印範圍到最後一列品項（Excel 列號從 1 算）
+  markOverviewRows(ws, marks, noteStart, notes.length);          // v3.9.11
+  ws["!printLastRow"] = notes.length ? noteStart + notes.length : last + 1;   // 列印範圍到最後一列品項（有說明列時印到說明列；Excel 列號從 1 算）
   return ws;
 }
 /* v3.7.3：一覽表外觀（照使用者提供的原檔 PDF）：新細明體；標題放大置中；B～K 欄的表頭與每一列加細框線、自動換行、置中。
@@ -6732,6 +6745,30 @@ function styleOverviewSheet(ws, aoa, lastListRow){
   }
   ws["!rows"] = rows;
   ws["!margins"] = { left:0.3, right:0.3, top:0.6, bottom:0.6, header:0.3, footer:0.3 };
+}
+/* v3.9.11：一覽表標出暫估與待複核（審核只看 Excel 時也看得出來）
+   保守暫估：整列淡黃底、倍數後面顯示「 ※」（儲存格仍是數字，加總不受影響）；待複核：整列淡灰底（倍數欄已寫「未計入（待複核）」）
+   說明列：B～K 合併、自動換行。黑白列印時看不到底色，靠 ※ 和文字分辨 */
+const OVERVIEW_PROV_FMT = 'General" ※"';
+function markOverviewRows(ws, marks, noteStart, noteCount){
+  const fills = { provisional:"FFF2CC", review:"E7E6E6" };
+  marks.forEach((st, i) => {
+    const color = fills[st]; if(!color) return;
+    const R0 = 2 + i;
+    for(let C0 = 1; C0 <= 10; C0++){
+      const addr = XLSX.utils.encode_cell({ r:R0, c:C0 }), cell = ws[addr]; if(!cell) continue;
+      const s = Object.assign({}, cell.s || {}, { fill:{ patternType:"solid", fgColor:{ rgb:color } } });
+      if(C0 === 10 && st === "provisional" && cell.t === "n"){ cell.z = OVERVIEW_PROV_FMT; s.numFmt = OVERVIEW_PROV_FMT; }
+      cell.s = s;
+    }
+  });
+  const rows = ws["!rows"] || [];
+  for(let i = 0; i < noteCount; i++){
+    const R0 = noteStart + i, addr = XLSX.utils.encode_cell({ r:R0, c:1 });
+    if(ws[addr]) ws[addr].s = { font:{ name:OVERVIEW_FONT, sz:10 }, alignment:{ vertical:"top", wrapText:true } };
+    rows[R0] = { hpt:30 };
+  }
+  ws["!rows"] = rows;
 }
 /* v3.7.2：四張表各自一個分頁（同 v3.6.6）：倍數欄設數字格式、設欄寬 */
 function buildPartSheet(p){
@@ -6867,8 +6904,7 @@ const gasCyl = !!r.gas, gSub = r.gasSubtype || c.subtype, gType = GAS_TYPES[gSub
    ========================================================= */
 function collectExportProblems(){
   const p = { header:[], items:[], empty:false };
-  const sel = document.getElementById("deptInput");
-  if(!getDept()) p.header.push({ f:"dept", text:sel.value === DEPT_OTHER ? "組別名稱" : "組別" });
+  if(!getDept()) p.header.push({ f:"dept", text:"組別" });   // v3.9.11
   if(!getFiller()) p.header.push({ f:"filler", text:"填寫人" });
   if(!currentQtyBasis()) p.header.push({ f:"qtyBasis", text:"數量填報基準" });
   const items = evaluatedItems();
@@ -6957,7 +6993,7 @@ function showMessageDialog(title, text){
     <div class="dlg-actions"><button type="button" class="btn btn-ghost" data-dlg-close>知道了</button></div>`);
 }
 function goToHeader(f){
-  const el = f === "dept" ? (document.getElementById("deptInput").value === DEPT_OTHER ? document.getElementById("deptOther") : document.getElementById("deptInput"))
+  const el = f === "dept" ? document.getElementById("deptInput")   // v3.9.11
     : f === "filler" ? document.getElementById("fillerName") : document.querySelector('input[name="qtyBasis"]');
   if(!el) return;
   if(ui.editId != null) closeEditor();   // v3.6.0：本次填報資料在總覽頁
@@ -7029,7 +7065,7 @@ function applyDraftState(state){
   const pre32 = ver < 3;           // v3.0～v3.1：品項維持手動指定分類
   setDept(state.dept);
   const rawDept = String(state.dept || "").trim();
-  ui.deptLegacy = rawDept && !normalizeDept(rawDept) ? rawDept : "";
+  ui.deptLegacy = "";   // v3.9.11：組別自己輸入，舊文字照原樣帶入（rawDept 不再比對清單）
   document.getElementById("fillerName").value = state.filler || "";
   document.getElementById("siteName").value = state.site || "";   // v3.9.5：沒有存場所名稱就留空白（以前會補「研發中心」）
   setQtyBasis(legacy ? "" : (state.qtyBasis || ""));
@@ -7039,6 +7075,7 @@ function applyDraftState(state){
     if(!ch.classMode) c.classMode = "manual";                    // v3.2 以前的品項：維持手動指定分類
     if(c.subtype === "hexamethylene") c.subtype = "diketene";      // v3.2：倍羰烯代碼更正
     if(!Array.isArray(c.components)) c.components = [];
+    if(c.location === "other"){ c.location = String(c.locationOther || "").trim(); c.locationOther = ""; }   // v3.9.11：舊草稿「其他＋手動輸入」→ 手動輸入的文字
     return c;
   });
   idCounter = chemicals.reduce((m, c) => Math.max(m, c.id || 0), 0);
@@ -7281,18 +7318,12 @@ function checkForDraftOnLoad(){
    ========================================================= */
 (function init(){
   loadPubchemCache();   // v3.2：已查過的化學結構
-  const deptSel = document.getElementById("deptInput");
-  deptSel.insertAdjacentHTML("beforeend", DEPT_OPTIONS.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("")
-    + `<option value="${DEPT_OTHER}">其他（自行輸入）</option>`);
+  const deptSel = document.getElementById("deptInput");   // v3.9.11：自己輸入，不再放選項
   const pinBasic = () => { if(ui.basicOpen === null) ui.basicOpen = true; };   // 正在填的時候不要自己收起來，按「完成」才收
   const headerChanged = () => { pinBasic(); markDirty(); updateHeaderMsgs(); renderTopLine(); };
-  deptSel.addEventListener("change", () => {
-    toggleDeptOther(); ui.headerTouched.add("dept"); headerChanged();
-    if(deptSel.value === DEPT_OTHER) document.getElementById("deptOther").focus();
-  });
-  document.getElementById("deptOther").addEventListener("input", headerChanged);
+  deptSel.addEventListener("input", headerChanged);   // v3.9.11
   document.getElementById("fillerName").addEventListener("input", headerChanged);
-  [["deptInput","dept"],["deptOther","dept"],["fillerName","filler"]].forEach(([elId, f]) =>
+  [["deptInput","dept"],["fillerName","filler"]].forEach(([elId, f]) =>
     document.getElementById(elId).addEventListener("blur", () => { ui.headerTouched.add(f); updateHeaderMsgs(); }));
   document.getElementById("siteName").addEventListener("input", () => { pinBasic(); markDirty(); updateSummary(); });
   document.querySelectorAll('input[name="qtyBasis"]').forEach(el => el.addEventListener("change", () => {
