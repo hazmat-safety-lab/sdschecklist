@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工填寫計時頁｜公共危險物品自主檢核系統 v3.9.22</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#2f4858;--navy-dark:#243846;--line:#d5dde3;--ink:#1f2a33;--ink-2:#475467;--bg:#f4f6f5;--r:.75rem;}
+*{box-sizing:border-box;}
+html{font-size:17px;}
+@media (min-width:1200px){ html{font-size:19px;} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"DFKai-SB","標楷體","BiauKai","Kaiti TC","TW-Kai","STKaiti","KaiTi",serif;line-height:1.6;}   /* v3.9.20 */
+header{background:var(--navy);color:#fff;padding:1rem 1.25rem;}
+header h1{margin:0;font-size:1.375rem;}
+header p{margin:.25rem 0 0;font-size:.875rem;opacity:.85;}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem;}
+.card{background:#fff;border:.0625rem solid var(--line);border-radius:var(--r);padding:1rem 1.125rem;margin:0 0 1rem;}
+.card h2{margin:0 0 .5rem;font-size:1.0625rem;color:var(--navy);}
+.steps{margin:.25rem 0 .5rem;padding-left:1.375rem;}
+.note{font-size:.875rem;color:var(--ink-2);margin:.375rem 0 0;}
+.form-state{font-size:.875rem;margin:0 0 .75rem;color:var(--ink-2);}
+.form-state.is-off{color:#8a5a00;}
+.row{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center;}
+label{font-weight:700;}
+input[type=text]{font:inherit;font-size:1.125rem;padding:.5rem .75rem;width:10rem;border:.125rem solid var(--line);border-radius:.5rem;}
+input[type=text]:focus{outline:none;border-color:var(--navy);}
+button{font:inherit;cursor:pointer;border-radius:.5rem;border:.0625rem solid var(--navy);}
+button:disabled{opacity:.5;cursor:not-allowed;}
+.big{font-size:1.25rem;font-weight:700;padding:.625rem 1.75rem;background:var(--navy);color:#fff;}
+.big:hover{background:var(--navy-dark);}
+.small{font-size:.875rem;padding:.375rem .875rem;background:#fff;color:var(--navy);}
+.msg{margin:.875rem 0 0;padding:.625rem .875rem;border-radius:.5rem;background:#eef4f8;color:var(--navy);}
+.msg:empty{display:none;}
+.msg.is-warn{background:#fff4e0;color:#7a4a00;}
+.msg.is-bad{background:#fdecea;color:#8a1c1c;}
+table{width:100%;border-collapse:collapse;font-size:.875rem;margin:.5rem 0 .75rem;}
+th,td{border:.0625rem solid var(--line);padding:.375rem .5rem;text-align:left;vertical-align:top;}
+th{background:#eef2f4;}
+.empty{color:var(--ink-2);font-size:.875rem;}
+input,button,select,textarea,table,th,td{font-family:"Times New Roman",Times,"DFKai-SB","標楷體","BiauKai","Kaiti TC","TW-Kai","STKaiti","KaiTi",serif;}   /* v3.9.20 */
+</style>
+</head>
+<body>
+<header>
+  <h1>人工填寫計時頁</h1>
+  <p>公共危險物品自主檢核系統 v3.9.22 附屬：給「人工填寫」那一輪計時用</p>
+</header>
+<main>
+  <section class="card">
+    <h2>怎麼用</h2>
+    <ol class="steps">
+      <li>輸入受測代號（例如 A01，<strong>不要用姓名</strong>）。</li>
+      <li>受測同仁開始人工填寫之前，按「開始」。</li>
+      <li>全部填完，按「完成」。</li>
+    </ol>
+    <p class="note">按的時候會記下時間，並把<strong>受測代號、輪次（人工）、開始或完成、這台電腦的時間</strong>送到研究者的 Google 試算表（Google 會另外蓋上收到的時間）。不會送任何化學品資料。紀錄也留在這台電腦，可以按「下載計時紀錄」存一份。</p>
+    <p class="note">正式測試前，請先告知受測同仁會記錄填寫時間、用途是論文研究，並取得同意。</p>
+  </section>
+
+  <section class="card" aria-labelledby="tpTitle">
+    <h2 id="tpTitle">計時</h2>
+    <p class="form-state" id="formState"></p>
+    <div class="row">
+      <label for="code">受測代號</label>
+      <input type="text" id="code" name="code" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="msg">
+      <button type="button" class="big" id="startBtn">開始</button>
+      <button type="button" class="big" id="doneBtn">完成</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="logTitle">
+    <h2 id="logTitle">這台電腦的計時紀錄</h2>
+    <div id="logBox"></div>
+    <div class="row">
+      <button type="button" class="small" id="dlBtn">下載計時紀錄</button>
+      <button type="button" class="small" id="resendBtn">重送沒送到的紀錄</button>
+      <button type="button" class="small" id="clearBtn">刪除這台電腦的紀錄</button>
+    </div>
+    <p class="note">「刪除」只刪這台電腦的紀錄；已經記到 Google 試算表的，要到試算表裡處理。</p>
+  </section>
+</main>
+<script>
+"use strict";
+/* ★★★★★★★★★★ Google 試算表設定（研究者自己填；v3.9.22）★★★★★★★★★★
+   正式測試時按「開始」「完成」，會把「受測代號、輪次（系統／人工）、開始或完成、這台電腦的時間」送到研究者的 Google 試算表
+   （試算表裡的「計時接收程式」收下，Google 另外蓋上收到的時間）。不會送任何化學品資料。
+   下面兩個引號中間留空白＝不送出，只存在這台電腦。
+   怎麼填：在試算表的 Apps Script 按「部署」→「新增部署作業」→ 類型選「網頁應用程式」，部署好會給一個網址
+   （https://script.google.com/macros/s/……/exec），把整個網址貼在下面兩個引號中間（引號不要刪）。
+   系統（v3.9.22.html）和計時頁.html 要貼同一個網址。詳細步驟見「Google試算表設定步驟.md」。 */
+const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby0DT9W_ST-BdbPWLMZoozD424dBbdZZV860xLe-7xMHGrEGyRYeBKxen026Mb78zt3/exec";
+/* ★★★★★★★★★★ Google 試算表設定到這裡結束 ★★★★★★★★★★ */
+
+const PAGE_VERSION = "3.9.22";   // v3.9.22：開始／完成改送到研究者的 Google 試算表（字型同 v3.9.20）
+const LOG_KEY = "sdsTimerPageLog_v1";
+const CODE_RE = /^[A-Za-z0-9_-]{1,20}$/;
+const pad = n => String(n).padStart(2, "0");
+const stamp = d => `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+const esc = v => String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+const $ = id => document.getElementById(id);
+
+/* ===== v3.9.22：送到研究者的 Google 試算表（系統和計時頁用同一段程式） =====
+   1. 網址要是 Apps Script 部署後的「網頁應用程式」網址（https://script.google.com/macros/s/代碼/exec）；不是就不送
+   2. 每按一次有一個紀錄編號；試算表那邊同一個編號只記一列，所以重送、網路慢送兩次都不會多出一列
+   3. 先用一般方式送，讀得到試算表的回答就是「已記到試算表」；讀不到回答（公司網路或瀏覽器擋住）就改用不讀回答的方式再送一次，
+      這時只能說「已送出」，要研究者到試算表看
+   4. 送不出去、沒回應：紀錄照留在這台電腦，可按「重送沒送到的紀錄」；頁面關掉時還在送的，用 sendBeacon 補送一次 */
+const SHEET_TIMEOUT_MS = 15000;
+const SENT_TEXT = { ok:"已記到試算表", sent:"已送出（沒收到確認，請到試算表看）", fail:"送不出去", timeout:"送出後沒有回應",
+  bad:"試算表沒有收", off:"沒有設定試算表，沒送", sending:"送出中（還沒有結果時頁面就關了）" };
+const RESEND_STATES = ["sent", "fail", "timeout", "sending", "bad"];
+function parseWebAppUrl(s){
+  s = String(s || "").trim();
+  if(!s) return null;
+  let u; try{ u = new URL(s); }catch(e){ return { error:"不是完整的網址" }; }
+  if(u.protocol !== "https:" || u.hostname !== "script.google.com") return { error:"不是 Google Apps Script 的網址" };
+  if(/^\/home\//.test(u.pathname) || /\/edit$/.test(u.pathname)) return { error:"這是編輯程式用的網址，請改用部署後給的「網頁應用程式」網址（結尾是 /exec）" };
+  const m = u.pathname.match(/^\/(?:a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/([A-Za-z0-9_-]{20,})\/(exec|dev)$/);
+  if(!m) return { error:"網址格式不對，請用部署後給的「網頁應用程式」網址（結尾是 /exec）" };
+  if(m[2] === "dev") return { error:"這是測試用網址（結尾是 /dev），同仁的電腦用不了，請改用結尾是 /exec 的網址" };
+  return { url:`https://script.google.com${u.pathname}`, deployId:m[1] };
+}
+const SHEET_CFG = parseWebAppUrl(GOOGLE_SHEET_WEBAPP_URL);
+function sheetReady(cfg){ return !!(cfg && !cfg.error); }
+function newRecId(){
+  let r = "";
+  try{ const a = new Uint8Array(8); crypto.getRandomValues(a); r = Array.from(a, b => b.toString(16).padStart(2, "0")).join(""); }
+  catch(e){ r = Math.random().toString(16).slice(2, 18).padEnd(16, "0"); }
+  return `${Date.now().toString(36)}-${r}`;
+}
+function sheetBody(rec, version){
+  const b = new URLSearchParams();
+  [["id", rec.id], ["code", rec.code], ["round", rec.src], ["action", rec.kind], ["pageTime", rec.local], ["version", version], ["note", rec.note || ""]]
+    .forEach(([k, v]) => b.append(k, String(v ?? "")));
+  return b;
+}
+async function sendToSheet(cfg, rec, version){   // 回傳 { st, err }；st 是 SENT_TEXT 的鍵
+  if(!sheetReady(cfg)) return { st:"off" };
+  if(!rec.id) rec.id = newRecId();
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ac ? setTimeout(() => ac.abort(), SHEET_TIMEOUT_MS) : null;
+  const sig = ac ? ac.signal : undefined;
+  try{
+    const r = await fetch(cfg.url, { method:"POST", mode:"cors", credentials:"omit", cache:"no-store", redirect:"follow", body:sheetBody(rec, version), signal:sig });
+    let j = null; try{ j = await r.json(); }catch(e){ j = null; }
+    if(j && j.ok === true) return { st:"ok" };
+    if(j && j.ok === false) return { st:"bad", err:String(j.error || "").slice(0, 60) };
+    return { st:"sent" };
+  }catch(e){
+    if(ac && ac.signal.aborted) return { st:"timeout" };
+    try{   // 讀不到回答時，改用不讀回答的方式再送一次（試算表那邊同一個紀錄編號只記一列）
+      await fetch(cfg.url, { method:"POST", mode:"no-cors", credentials:"omit", cache:"no-store", body:sheetBody(rec, version), signal:sig });
+      return { st:"sent" };
+    }catch(e2){ return { st:ac && ac.signal.aborted ? "timeout" : "fail" }; }
+  }finally{ if(timer) clearTimeout(timer); }
+}
+function beaconToSheet(cfg, rec, version){   // 頁面要關掉時補送（不知道結果）
+  if(!sheetReady(cfg) || !rec.id || typeof navigator === "undefined" || typeof navigator.sendBeacon !== "function") return false;
+  try{ return navigator.sendBeacon(cfg.url, sheetBody(rec, version)); }catch(e){ return false; }
+}
+function sheetMsg(ev, head, saved){   // 按完以後畫面上的說明：[文字, 樣式]
+  const keep = saved ? "這筆已存在這台電腦" : "這台電腦存檔失敗，請馬上按「下載計時紀錄」存一份";
+  const r = ev.sent === "ok" ? [`${head}，已記到研究者的 Google 試算表。`, ""]
+    : ev.sent === "sending" ? [`${head}，正在送到 Google 試算表…`, ""]
+    : ev.sent === "sent" ? [`${head}，已送到 Google 試算表，但沒收到確認。請研究者到試算表看有沒有這一筆；沒有的話按「重送沒送到的紀錄」。`, "warn"]
+    : ev.sent === "fail" ? [`${head}，但送不到 Google 試算表（可能是公司網路擋住 Google，或電腦沒有連網）。${keep}，網路好了以後可按「重送沒送到的紀錄」。`, "bad"]
+    : ev.sent === "timeout" ? [`${head}，但送 Google 試算表超過 ${SHEET_TIMEOUT_MS / 1000} 秒沒有回應（可能是公司網路擋住 Google）。${keep}，可按「重送沒送到的紀錄」。`, "bad"]
+    : ev.sent === "bad" ? [`${head}，但試算表沒有收（${ev.err || "原因不明"}）。${keep}，請告訴研究者。`, "bad"]
+    : SHEET_CFG && SHEET_CFG.error ? [`${head}。Google 試算表設定的網址有問題（${SHEET_CFG.error}），所以沒有送出；${keep}。`, "warn"]
+    : [`${head}。還沒設定 Google 試算表，所以沒有送出；${keep}。`, "warn"];
+  if(!saved && !r[1]) r[1] = "warn";
+  if(!saved && ev.sent === "ok") r[0] += `${keep}。`;
+  return r;
+}
+function sheetStateText(cfg){
+  return sheetReady(cfg) ? `Google 試算表：已設定（部署代碼末 6 碼 ${cfg.deployId.slice(-6)}）。按開始／完成時會送出。`
+    : cfg && cfg.error ? `Google 試算表：設定的網址有問題（${cfg.error}），目前不會送出，只存在這台電腦。`
+    : "Google 試算表：還沒設定，目前按開始／完成只會存在這台電腦，不會送出。";
+}
+function pendingOf(list){ return list.filter(e => RESEND_STATES.includes(e.sent)); }
+/* 重送：把還沒確認收到的紀錄再送一次（備註加「重送」）。回傳 { n, ok, sent, failed } */
+async function resendList(list, version, save){
+  const todo = pendingOf(list), out = { n:todo.length, ok:0, sent:0, failed:0 };
+  for(const ev of todo){
+    if(!ev.id) ev.id = newRecId();
+    if(!/重送/.test(ev.note || "")) ev.note = [ev.note, "重送"].filter(Boolean).join("；");
+    ev.sent = "sending"; save();
+    const r = await sendToSheet(SHEET_CFG, ev, version);
+    ev.sent = r.st; ev.err = r.err || ""; save();
+    if(r.st === "ok") out.ok++; else if(r.st === "sent") out.sent++; else out.failed++;
+  }
+  return out;
+}
+function resendText(o){
+  if(!o.n) return ["沒有要重送的紀錄（都已記到試算表，或還沒設定試算表）。", ""];
+  return [`重送 ${o.n} 筆：${o.ok} 筆已記到試算表${o.sent ? `、${o.sent} 筆已送出但沒收到確認` : ""}${o.failed ? `、${o.failed} 筆還是送不出去` : ""}。` +
+    "同一筆送兩次，試算表只會記一列。", o.failed ? "bad" : o.sent ? "warn" : ""];
+}
+function loadRec(e, src){
+  return { code:String(e.code || ""), src, kind:e.kind === "完成" ? "完成" : "開始", at:String(e.at || ""), local:String(e.local || ""),
+    sent:SENT_TEXT[e.sent] ? e.sent : "off", id:/^[A-Za-z0-9_-]{8,40}$/.test(String(e.id || "")) ? String(e.id) : "",
+    note:String(e.note || "").slice(0, 100), err:String(e.err || "").slice(0, 60) };
+}
+/* ===== v3.9.22 共用程式到這裡結束 ===== */
+
+function loadLog(){
+  try{
+    const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    return Array.isArray(a) ? a.filter(isObj).map(e => loadRec(e, "人工")) : [];
+  }catch(e){ return []; }
+}
+function saveLog(){ try{ localStorage.setItem(LOG_KEY, JSON.stringify(log)); return true; }catch(e){ return false; } }
+let log = loadLog();
+const durText = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)} 分 ${s % 60} 秒`; };
+function spanOf(i){   // 這一筆「完成」和同一代號上一筆「開始」相差多少毫秒
+  const e = log[i]; if(!e || e.kind !== "完成") return NaN;
+  const prev = log.slice(0, i).reverse().find(x => x.code === e.code);
+  return prev && prev.kind === "開始" ? Date.parse(e.at) - Date.parse(prev.at) : NaN;
+}
+function setMsg(text, tone){ const el = $("msg"); el.textContent = text || ""; el.className = "msg" + (tone ? ` is-${tone}` : ""); }
+function resultText(ev, saved){
+  const i = log.indexOf(ev), ms = spanOf(i);
+  return sheetMsg(ev, `已記下 ${ev.code}「${ev.kind}」（${ev.local}）${isNaN(ms) ? "" : `，從開始到完成共 ${durText(ms)}`}`, saved);
+}
+async function press(kind){
+  kind = kind === "完成" ? "完成" : "開始";
+  const code = String($("code").value || "").trim();
+  if(!CODE_RE.test(code)){
+    setMsg("請先輸入受測代號：英文字母或數字（可以用 - 或 _），最多 20 個字，例如 A01。不要用姓名。", "warn");
+    $("code").focus();
+    return null;
+  }
+  const mine = log.filter(e => e.code === code), last = mine[mine.length - 1];
+  let note = "";
+  if(kind === "開始" && last && last.kind === "開始"){ if(!window.confirm(`代號 ${code} 已經按過「開始」（${last.local}），還沒按「完成」。\n確定要再記一次「開始」嗎？`)) return null; note = "同一代號再按一次開始（已確認）"; }
+  if(kind === "完成" && (!last || last.kind !== "開始")){ if(!window.confirm(`代號 ${code} ${last ? "已經按過「完成」" : "還沒按過「開始」"}。\n確定要記「完成」嗎？`)) return null; note = last ? "同一代號再按一次完成（已確認）" : "沒按開始就按完成（已確認）"; }
+  const d = new Date();
+  const ev = { code, src:"人工", kind, at:d.toISOString(), local:stamp(d), sent:sheetReady(SHEET_CFG) ? "sending" : "off", id:newRecId(), note, err:"" };
+  log.push(ev);
+  let saved = saveLog();
+  render(); setMsg(...resultText(ev, saved));
+  if(ev.sent === "sending"){
+    const r = await sendToSheet(SHEET_CFG, ev, PAGE_VERSION); ev.sent = r.st; ev.err = r.err || "";
+    saved = saveLog();
+    render(); setMsg(...resultText(ev, saved));
+  }
+  return ev;
+}
+function csvText(){
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["受測代號", "來源", "事件", "本機時間", "送 Google 試算表", "從開始到完成（分鐘）", "紀錄編號", "備註"]]
+    .concat(log.map((e, i) => { const ms = spanOf(i); return [e.code, e.src, e.kind, e.local, SENT_TEXT[e.sent] || "", isNaN(ms) ? "" : Math.round(ms / 6000) / 10, e.id || "", e.note || ""]; }));
+  return "﻿" + rows.map(r => r.map(q).join(",")).join("\r\n") + "\r\n";
+}
+function download(){
+  if(!log.length){ setMsg("這台電腦還沒有計時紀錄。", "warn"); return ""; }
+  const d = new Date(), name = `計時紀錄_人工_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.csv`;
+  try{
+    const url = URL.createObjectURL(new Blob([csvText()], { type:"text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    setMsg(`已下載「${name}」（${log.length} 筆，可以用 Excel 打開）。`);
+    return name;
+  }catch(e){ setMsg("這個瀏覽器沒辦法下載檔案。請把下面的表格拍照或抄下來。", "bad"); return ""; }
+}
+function clearLog(){
+  if(!log.length){ setMsg("這台電腦沒有計時紀錄。", "warn"); return false; }
+  if(!window.confirm(`確定要刪除這台電腦的 ${log.length} 筆計時紀錄嗎？\n建議先按「下載計時紀錄」存一份。\n已經記到 Google 試算表的，要到試算表裡處理。`)) return false;
+  log = []; saveLog(); render(); setMsg("已刪除這台電腦的計時紀錄。");
+  return true;
+}
+function render(){
+  const ok = sheetReady(SHEET_CFG), f = $("formState");
+  f.textContent = sheetStateText(SHEET_CFG);
+  const pend = ok ? pendingOf(log).length : 0; $("resendBtn").disabled = !pend;
+  f.className = "form-state" + (ok ? "" : " is-off");
+  const rows = log.map((e, i) => ({ e, ms:spanOf(i) })).reverse();
+  $("logBox").innerHTML = !rows.length ? `<p class="empty">還沒有紀錄。</p>`
+    : `<table><thead><tr><th>受測代號</th><th>事件</th><th>本機時間</th><th>送 Google 試算表</th><th>開始到完成</th></tr></thead><tbody>${
+      rows.map(({ e, ms }) => `<tr><td>${esc(e.code)}</td><td>${esc(e.kind)}</td><td>${esc(e.local)}</td><td>${esc(SENT_TEXT[e.sent] || "")}</td><td>${isNaN(ms) ? "" : esc(durText(ms))}</td></tr>`).join("")
+    }</tbody></table>`;
+}
+$("startBtn").addEventListener("click", () => press("開始"));
+$("doneBtn").addEventListener("click", () => press("完成"));
+$("dlBtn").addEventListener("click", download);
+$("clearBtn").addEventListener("click", clearLog);
+async function resend(){
+  if(!sheetReady(SHEET_CFG)){ setMsg(sheetStateText(SHEET_CFG), "warn"); return null; }
+  const o = await resendList(log, PAGE_VERSION, () => { saveLog(); render(); });
+  setMsg(...resendText(o)); render();
+  return o;
+}
+function beaconPending(){ let n = 0; log.forEach(e => { if(e.sent === "sending" && beaconToSheet(SHEET_CFG, e, PAGE_VERSION)) n++; }); return n; }
+$("resendBtn").addEventListener("click", resend);
+window.addEventListener("pagehide", beaconPending);
+render();
+window.TimerPage = { PAGE_VERSION, GOOGLE_SHEET_WEBAPP_URL, SHEET_CFG, LOG_KEY, parseWebAppUrl, sendToSheet, beaconToSheet, sheetBody, newRecId, SENT_TEXT, press, csvText, download, clearLog, render, resend, beaconPending, getLog:() => log };
+</script>
+</body>
+</html>
